@@ -2,6 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { formatDate } from "@/lib/utils";
+import Link from "next/link";
+import CertificatePaper from "@/components/CertificatePaper";
+import EditVolunteerCertificateDetails from "./EditVolunteerCertificateDetails";
 import {
   UserCheck,
   Award,
@@ -19,7 +22,13 @@ export default function AdminVolunteersPage() {
 
   // Certificate Modal State
   const [showCertModal, setShowCertModal] = useState(false);
+  const [signatory, setSignatory] = useState("Gropto Foundation");
+  const [issuing, setIssuing] = useState(false);
+  const [reviewing, setReviewing] = useState<string | null>(null);
+  const [reviewError, setReviewError] = useState("");
+  const [issueError, setIssueError] = useState("");
   const [selectedApp, setSelectedApp] = useState<any>(null);
+  const [editingDetails, setEditingDetails] = useState<React.ComponentProps<typeof EditVolunteerCertificateDetails>["volunteer"] | null>(null);
   const [certForm, setCertForm] = useState({
     recipientName: "",
     roleTitle: "",
@@ -39,26 +48,32 @@ export default function AdminVolunteersPage() {
 
   useEffect(() => {
     loadApps();
+    fetch("/api/auth/me").then((response) => response.ok ? response.json() : null).then((data) => {
+      if (data?.user) setSignatory(`${data.user.name} (${data.user.roleLabel})`);
+    }).catch(() => {});
   }, []);
 
   const handleUpdateStage = async (applicationId: string, stage: string) => {
+    setReviewing(applicationId);
+    setReviewError("");
     try {
       const res = await fetch("/api/admin/volunteers", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ applicationId, stage }),
       });
-      if (res.ok) {
-        setApplications((prev) =>
-          prev.map((a) => (a.id === applicationId ? { ...a, stage } : a))
-        );
-      }
-    } catch {
-      alert("Failed to update status");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Could not update application.");
+      setApplications((previous) => previous.map((app) => app.id === applicationId ? { ...app, stage: data.application.stage } : app));
+    } catch (error) {
+      setReviewError(error instanceof Error ? error.message : "Could not update application.");
+    } finally {
+      setReviewing(null);
     }
   };
 
   const handleOpenCertModal = (app: any) => {
+    setIssueError("");
     setSelectedApp(app);
     setCertForm({
       recipientName: app.applicantName,
@@ -71,6 +86,8 @@ export default function AdminVolunteersPage() {
 
   const handleIssueCertificate = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIssuing(true);
+    setIssueError("");
     try {
       const res = await fetch("/api/admin/certificates", {
         method: "POST",
@@ -81,13 +98,14 @@ export default function AdminVolunteersPage() {
         }),
       });
 
-      if (res.ok) {
-        setShowCertModal(false);
-        alert("Tamper-proof Certificate Issued Successfully!");
-        loadApps();
-      }
-    } catch {
-      alert("Failed to issue certificate");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Could not issue the certificate.");
+      setShowCertModal(false);
+      loadApps();
+    } catch (error) {
+      setIssueError(error instanceof Error ? error.message : "Could not issue the certificate.");
+    } finally {
+      setIssuing(false);
     }
   };
 
@@ -165,6 +183,8 @@ export default function AdminVolunteersPage() {
 
                     <td className="py-3.5 px-5">
                       <select
+                        aria-label={`Application stage for ${app.applicantName}`}
+                        disabled={reviewing !== null}
                         value={app.stage}
                         onChange={(e) => handleUpdateStage(app.id, e.target.value)}
                         className="bg-gray-50 border border-gray-200 text-[11px] font-bold text-gray-800 rounded-lg px-2 py-1"
@@ -175,6 +195,10 @@ export default function AdminVolunteersPage() {
                         <option value="APPROVED">APPROVED</option>
                         <option value="REJECTED">REJECTED</option>
                       </select>
+                      <div className="mt-2 flex gap-2">
+                        <button type="button" disabled={reviewing !== null || app.stage === "APPROVED"} onClick={() => handleUpdateStage(app.id, "APPROVED")} className="rounded-md bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-800 disabled:opacity-50">Approve</button>
+                        <button type="button" disabled={reviewing !== null || app.stage === "REJECTED"} onClick={() => handleUpdateStage(app.id, "REJECTED")} className="rounded-md bg-red-50 px-2 py-1 text-xs font-semibold text-red-800 disabled:opacity-50">Reject</button>
+                      </div>
                     </td>
 
                     <td className="py-3.5 px-5 font-bold text-gray-900">
@@ -185,9 +209,10 @@ export default function AdminVolunteersPage() {
                       {app.certificate ? (
                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-mono text-[10px] font-bold border border-emerald-200">
                           <CheckCircle2 className="w-3 h-3" />
-                          <span>{app.certificate.token}</span>
+                          <Link href={`/verify/${encodeURIComponent(app.certificate.token)}`} className="hover:underline">{app.certificate.token}</Link>
+                          {app.certificate.status === "ISSUED" && <Link href={`/verify/${encodeURIComponent(app.certificate.token)}/print?details=staff`} className="ml-1 hover:underline">Staff PDF</Link>}
                         </span>
-                      ) : (
+                      ) : app.stage === "APPROVED" ? (
                         <button
                           onClick={() => handleOpenCertModal(app)}
                           className="inline-flex items-center gap-1 bg-[#EB5425] hover:bg-[#d44317] text-white font-bold text-[11px] px-3 py-1.5 rounded-lg shadow-sm transition-all"
@@ -195,7 +220,8 @@ export default function AdminVolunteersPage() {
                           <Award className="w-3 h-3" />
                           <span>Issue Certificate</span>
                         </button>
-                      )}
+                      ) : <span className="text-xs text-gray-500">Approval required</span>}
+                      <button type="button" onClick={() => setEditingDetails(app)} className="mt-2 block text-xs font-semibold text-brand-700 hover:underline sm:ml-auto">Edit certificate details</button>
                     </td>
                   </tr>
                 ))
@@ -205,13 +231,23 @@ export default function AdminVolunteersPage() {
         </div>
       </div>
 
+      {reviewError && <p role="alert" className="px-6 pb-4 text-sm font-semibold text-red-700">{reviewError}</p>}
+
+      {editingDetails && (
+        <EditVolunteerCertificateDetails
+          volunteer={editingDetails}
+          onClose={() => setEditingDetails(null)}
+          onSaved={() => { setEditingDetails(null); loadApps(); }}
+        />
+      )}
+
       {/* Certificate Issuance Modal */}
       {showCertModal && selectedApp && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-4 border border-gray-200 shadow-2xl animate-in zoom-in-95">
+          <div className="bg-white rounded-3xl max-w-5xl w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 space-y-4 border border-gray-200 shadow-2xl animate-in zoom-in-95">
             <div className="flex items-center justify-between border-b border-gray-100 pb-3">
               <h3 className="font-extrabold text-lg text-gray-900">
-                Generate Tamper-Proof Certificate
+                Issue Certificate
               </h3>
               <button
                 onClick={() => setShowCertModal(false)}
@@ -222,10 +258,10 @@ export default function AdminVolunteersPage() {
             </div>
 
             <p className="text-xs text-gray-500">
-              Generates a cryptographically unique token (GRP-CRT-XXXX-XXXX) verifiable on
-              groptofoundation.org/verify.
+              Review the certificate before issuing. The verification QR and certificate ID are assigned on issue.
             </p>
 
+            <div className="grid items-start gap-6 lg:grid-cols-[2fr_3fr]">
             <form onSubmit={handleIssueCertificate} className="space-y-4 text-xs">
               <div>
                 <label className="block text-gray-700 font-bold mb-1">
@@ -292,12 +328,19 @@ export default function AdminVolunteersPage() {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full bg-[#EB5425] hover:bg-[#d44317] text-white font-bold text-xs py-3 rounded-xl transition-all shadow-sm"
+                  disabled={issuing}
+                  className="w-full disabled:opacity-60 bg-[#EB5425] hover:bg-[#d44317] text-white font-bold text-xs py-3 rounded-xl transition-all shadow-sm"
                 >
-                  Generate Token & Issue Certificate
+                  {issuing ? "Issuing?" : "Issue Certificate"}
                 </button>
               </div>
+              {issueError && <p role="alert" className="text-sm text-red-700">{issueError}</p>}
             </form>
+              <div>
+                <p className="mb-2 text-sm font-semibold text-slate-600">Certificate preview</p>
+                <CertificatePaper {...certForm} personalDetails={selectedApp} issueDate={formatDate(new Date())} issuedByName={signatory} />
+              </div>
+            </div>
           </div>
         </div>
       )}

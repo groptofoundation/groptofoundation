@@ -1,3 +1,4 @@
+import { canAccessAdminSection } from "@/lib/admin-access";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
@@ -8,12 +9,15 @@ export async function GET(req: Request) {
   if (!user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  if (!canAccessAdminSection(user.roleName, "crm")) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
 
   try {
     const leads = await prisma.crmLead.findMany({
       include: {
         contact: true,
-        owner: true,
+        owner: { select: { id: true, name: true } },
         activities: {
           orderBy: { createdAt: "desc" },
         },
@@ -39,6 +43,9 @@ export async function PATCH(req: Request) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!canAccessAdminSection(user.roleName, "crm")) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
   try {

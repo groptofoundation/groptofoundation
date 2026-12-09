@@ -1,14 +1,24 @@
+import { verifiedDonationFilter } from "@/lib/verified-donations";
+import { canAccessAdminSection } from "@/lib/admin-access";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
 
 export async function GET() {
+  const user = await getCurrentUser();
+  if (!user) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!canAccessAdminSection(user.roleName, "campaigns")) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
   try {
     const rawCampaigns = await prisma.campaign.findMany({
       include: {
         donations: {
-          where: { status: "SUCCESSFUL" },
+          where: verifiedDonationFilter,
           select: { amount: true },
         },
       },
@@ -35,6 +45,9 @@ export async function POST(req: Request) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!canAccessAdminSection(user.roleName, "campaigns")) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
   try {

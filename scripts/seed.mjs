@@ -6,6 +6,28 @@ const prisma = new PrismaClient();
 async function main() {
   console.log("🌱 Starting Gropto Foundation Database Seeding...");
 
+  const accounts = [
+    ['SUPER_ADMIN', 'Arpit Gupta'],
+    ['OPERATIONS_ADMIN', 'Pooja Verma'],
+    ['CONTENT_MANAGER', 'Rohan Nair'],
+    ['FINANCE_MANAGER', 'Sunita Iyer'],
+    ['CRM_VOLUNTEER_MANAGER', 'Vikram Malhotra'],
+  ].map(([role, name]) => {
+    const email = process.env[role + '_EMAIL']?.trim().toLowerCase();
+    const password = process.env[role + '_PASSWORD'];
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      throw new Error(role + '_EMAIL must be a valid email address.');
+    }
+    if (!password || password.length < 12 || Buffer.byteLength(password, 'utf8') > 72) {
+      throw new Error(role + '_PASSWORD must contain at least 12 characters and at most 72 bytes.');
+    }
+    const configuredName = process.env[role + '_NAME']?.trim();
+    return { role, name: configuredName || name, configuredName, email, password };
+  });
+  if (new Set(accounts.map(account => account.email)).size !== accounts.length) {
+    throw new Error('Each staff account must have a distinct email address.');
+  }
+
   // 1. Roles
   const roles = [
     {
@@ -75,49 +97,18 @@ async function main() {
   }
   console.log("✅ Roles created");
 
-  // 2. Initial Users (PRD Section 15: 5 named users, one per profile)
-  const defaultPasswordHash = bcrypt.hashSync("GroptoAdmin@2026", 10);
-  const users = [
-    {
-      name: "Aakash Sharma",
-      email: "admin@groptofoundation.org",
-      passwordHash: defaultPasswordHash,
-      roleId: roleMap["SUPER_ADMIN"],
-    },
-    {
-      name: "Pooja Verma",
-      email: "operations@groptofoundation.org",
-      passwordHash: defaultPasswordHash,
-      roleId: roleMap["OPERATIONS_ADMIN"],
-    },
-    {
-      name: "Rohan Nair",
-      email: "content@groptofoundation.org",
-      passwordHash: defaultPasswordHash,
-      roleId: roleMap["CONTENT_MANAGER"],
-    },
-    {
-      name: "Sunita Iyer",
-      email: "finance@groptofoundation.org",
-      passwordHash: defaultPasswordHash,
-      roleId: roleMap["FINANCE_MANAGER"],
-    },
-    {
-      name: "Vikram Malhotra",
-      email: "crm@groptofoundation.org",
-      passwordHash: defaultPasswordHash,
-      roleId: roleMap["CRM_VOLUNTEER_MANAGER"],
-    },
-  ];
-
-  for (const u of users) {
-    await prisma.user.upsert({
-      where: { email: u.email },
-      update: u,
-      create: u,
-    });
+  const users = [];
+  for (const { name, configuredName, role, email, password } of accounts) {
+    const passwordHash = await bcrypt.hash(password, 12);
+    const user = { name, email, passwordHash, roleId: roleMap[role] };
+    users.push(await prisma.user.upsert({
+      where: { email },
+      update: { passwordHash, roleId: user.roleId, name: configuredName || undefined },
+      create: user,
+    }));
   }
-  console.log("✅ 5 Admin users created with default password 'GroptoAdmin@2026'");
+  console.log('Configured staff accounts synced.');
+  if (process.argv.includes('--accounts-only')) return;
 
   // 3. Settings
   const settings = [
@@ -354,7 +345,7 @@ async function main() {
       category: "Disaster Relief",
       description: "Every winter, thousands of homeless families and slum dwellers battle freezing nights without adequate protection. Provide high-grade thermal blankets and woolen winter kits.",
       story: "As temperatures plunge across North India, the vulnerable on the streets face life-threatening cold. Gropto Foundation teams distribute warm heavy-duty blankets, woolen socks, thermal caps, and insulated jackets night after night directly to people sleeping on footpaths, railway platforms, and informal settlements.",
-      image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb7?auto=format&fit=crop&w=1200&q=80",
+      image: "/campaigns/winter-relief.jpg",
       goalAmount: 1000000, // ₹10,00,000
       status: "ACTIVE",
       programmeId: progMap["aapda-sahayata"],
@@ -665,7 +656,7 @@ async function main() {
       source: "CSR_FORM",
       stage: "QUALIFIED",
       priority: "HIGH",
-      ownerId: users[4].id, // Vikram Malhotra
+      ownerId: users.find(user => user.roleId === roleMap.CRM_VOLUNTEER_MANAGER).id,
       estimatedValue: 1200000,
       notes: "First discovery call completed on Oct 28. Presentation deck sent for board committee meeting.",
     },
@@ -678,7 +669,7 @@ async function main() {
 main()
   .catch((e) => {
     console.error("❌ Seeding error:", e);
-    process.exit(1);
+    process.exitCode = 1;
   })
   .finally(async () => {
     await prisma.$disconnect();

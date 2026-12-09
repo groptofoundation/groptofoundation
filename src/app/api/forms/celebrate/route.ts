@@ -1,10 +1,12 @@
+import { readPublicForm } from "@/lib/public-form";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { logAudit } from "@/lib/audit";
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
+    const body = await readPublicForm(req, ["name", "email", "phone", "occasion", "preferredDate", "packageChosen", "customMessage"]);
+    if (!body) return NextResponse.json({ error: "Please enter valid form details." }, { status: 400 });
     const {
       name,
       email,
@@ -22,14 +24,12 @@ export async function POST(req: Request) {
       );
     }
 
-    // 1. Find or create Contact in CRM
-    let contact = await prisma.contact.findUnique({
-      where: { email: email.toLowerCase().trim() },
-    });
-
-    if (!contact) {
-      contact = await prisma.contact.create({
-        data: {
+    await prisma.$transaction(async (tx) => {
+      // 1. Find or create Contact in CRM
+      const contact = await tx.contact.upsert({
+        where: { email: email.toLowerCase() },
+        update: {},
+        create: {
           name: name.trim(),
           email: email.toLowerCase().trim(),
           phone: phone.trim(),
@@ -37,28 +37,29 @@ export async function POST(req: Request) {
           notes: `Celebrate with Us enquiry: ${occasion} on ${preferredDate} (${packageChosen})`,
         },
       });
-    }
 
-    // 2. Create CRM Lead in Pipeline
-    await prisma.crmLead.create({
-      data: {
-        contactId: contact.id,
-        title: `Celebration Sponsorship: ${name} (${occasion})`,
-        source: "WEBSITE_FORM",
-        stage: "NEW",
-        priority: "HIGH",
-        notes: `Occasion: ${occasion}. Preferred Date: ${preferredDate}. Package: ${packageChosen}. Message: ${customMessage}`,
-      },
-    });
+      // 2. Create CRM Lead in Pipeline
+      const lead = await tx.crmLead.create({
+        data: {
+          contactId: contact.id,
+          title: `Celebration Sponsorship: ${name} (${occasion})`,
+          source: "WEBSITE_FORM",
+          stage: "NEW",
+          priority: "HIGH",
+          notes: `Occasion: ${occasion}. Preferred Date: ${preferredDate}. Package: ${packageChosen}. Message: ${customMessage}`,
+        },
+      });
 
-    // 3. Log CRM activity
-    await prisma.crmActivity.create({
-      data: {
-        contactId: contact.id,
-        type: "NOTE",
-        description: `Sponsorship request for ${occasion} on ${preferredDate}. Package: ${packageChosen}`,
-        performedBy: "Celebrate With Us Form",
-      },
+      // 3. Log CRM activity
+      await tx.crmActivity.create({
+        data: {
+          contactId: contact.id,
+          leadId: lead.id,
+          type: "NOTE",
+          description: `Sponsorship request for ${occasion} on ${preferredDate}. Package: ${packageChosen}`,
+          performedBy: "Celebrate With Us Form",
+        },
+      });
     });
 
     // 4. Audit Log

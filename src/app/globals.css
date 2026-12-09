@@ -249,37 +249,21 @@ a {
 .social-rail .linkedin { background: #0a66c2; }
 .social-rail .whatsapp { background: #25d366; }
 
-/* Floating WhatsApp Pill */
-.wa-float {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 900;
-  background: #25d366;
+/* Floating contact buttons */
+.contact-float {
+  width: 48px;
+  height: 48px;
   color: #fff;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 20px 10px 12px;
-  border-radius: 999px;
-  font-weight: 800;
-  font-size: 13px;
-  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
-  transition: transform 0.25s ease;
-}
-
-.wa-float:hover {
-  transform: translateY(-3px);
-  color: #fff;
-}
-
-.wa-icon {
-  width: 34px;
-  height: 34px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 18px rgba(13, 27, 42, 0.25);
+  transition: transform 0.25s ease;
+}
+
+.contact-float:hover {
+  transform: translateY(-3px);
+  color: #fff;
 }
 
 /* Cards & Hover lifts */

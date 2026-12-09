@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Heart, Landmark, QrCode, ShieldCheck, ExternalLink } from "lucide-react";
+import { Heart, Landmark, ShieldCheck, ExternalLink } from "lucide-react";
 import type { DonationInfoConfig } from "@/lib/site-config";
 
 interface DonationInfoCardProps {
@@ -12,7 +12,6 @@ export default function DonationInfoCard({ info }: DonationInfoCardProps) {
   if (!info) return null;
 
   const hasBankDetails =
-    Boolean(info.upiId) ||
     Boolean(info.bankName) ||
     Boolean(info.accountNumber) ||
     Boolean(info.ifscCode);
@@ -43,16 +42,6 @@ export default function DonationInfoCard({ info }: DonationInfoCardProps) {
 
       {hasBankDetails && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50 rounded-2xl p-4 border border-gray-200/80 text-xs">
-          {info.upiId && (
-            <div className="flex items-start gap-2.5">
-              <QrCode className="w-4 h-4 text-[#EB5425] mt-0.5 shrink-0" />
-              <div>
-                <div className="font-bold text-gray-900">UPI ID</div>
-                <div className="font-mono text-gray-700 mt-0.5 select-all">{info.upiId}</div>
-              </div>
-            </div>
-          )}
-
           {(info.bankName || info.accountNumber || info.ifscCode) && (
             <div className="flex items-start gap-2.5">
               <Landmark className="w-4 h-4 text-[#EB5425] mt-0.5 shrink-0" />

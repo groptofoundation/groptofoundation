@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { ContentText } from "@/components/WebsiteContent";
+import { useState } from "react";
 import PublicLayout from "@/components/PublicLayout";
 import {
   Users,
@@ -14,7 +15,6 @@ import {
 } from "lucide-react";
 
 export default function VolunteerPage() {
-  const [opportunities, setOpportunities] = useState<any[]>([]);
   const [formData, setFormData] = useState({
     opportunityId: "",
     applicantName: "",
@@ -23,21 +23,15 @@ export default function VolunteerPage() {
     skills: "",
     availability: "Weekends (4-6 hrs)",
     preferredLocation: "Delhi NCR",
+    dateOfBirth: "",
+    fatherName: "",
+    residentialAddress: "",
     notes: "",
   });
 
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
-
-  useEffect(() => {
-    fetch("/api/admin/volunteers?type=opportunities")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.opportunities) setOpportunities(data.opportunities);
-      })
-      .catch(() => {});
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,14 +63,13 @@ export default function VolunteerPage() {
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs uppercase font-extrabold tracking-widest text-brand-600">
-              Field Action & Fellowship
+              <ContentText field="volunteer.field-action-fellowship" fallback={"Field Action & Fellowship"} />
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 mt-2">
-              Be the Change on the Ground
+              <ContentText field="volunteer.be-the-change-on-the-ground" fallback={"Be the Change on the Ground"} />
             </h1>
             <p className="mt-3 text-base text-gray-600">
-              Join thousands of dedicated volunteers across India. Gain verified service hours,
-              mentorship experience, and an official Gropto Foundation certificate.
+              <ContentText field="volunteer.join-thousands-of-dedicated-volunteers-across" fallback={"Join thousands of dedicated volunteers across India. Gain verified service hours, mentorship experience, and an official Gropto Foundation certificate."} />
             </p>
           </div>
 
@@ -85,7 +78,7 @@ export default function VolunteerPage() {
             <div className="lg:col-span-6 space-y-8">
               <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm space-y-5">
                 <h3 className="text-xl font-extrabold text-gray-900">
-                  Why Volunteer with Gropto?
+                  <ContentText field="volunteer.why-volunteer-with-gropto" fallback={"Why Volunteer with Gropto?"} />
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3.5">
@@ -94,10 +87,10 @@ export default function VolunteerPage() {
                     </div>
                     <div>
                       <div className="font-bold text-sm text-gray-900">
-                        Cryptographically Verified Certificates
+                        <ContentText field="volunteer.cryptographically-verified-certificates" fallback={"Cryptographically Verified Certificates"} />
                       </div>
                       <div className="text-xs text-gray-600 mt-0.5">
-                        Tamper-proof digital certificates with QR validation and shareable links for LinkedIn.
+                        <ContentText field="volunteer.tamper-proof-digital-certificates-with-qr" fallback={"Tamper-proof digital certificates with QR validation and shareable links for LinkedIn."} />
                       </div>
                     </div>
                   </div>
@@ -108,10 +101,10 @@ export default function VolunteerPage() {
                     </div>
                     <div>
                       <div className="font-bold text-sm text-gray-900">
-                        Flexible Commitment Models
+                        <ContentText field="volunteer.flexible-commitment-models" fallback={"Flexible Commitment Models"} />
                       </div>
                       <div className="text-xs text-gray-600 mt-0.5">
-                        Weekend coaching, relief distribution drives, micro-volunteering or 3-month summer fellowships.
+                        <ContentText field="volunteer.weekend-coaching-relief-distribution-drives-micro" fallback={"Weekend coaching, relief distribution drives, micro-volunteering or 3-month summer fellowships."} />
                       </div>
                     </div>
                   </div>
@@ -122,10 +115,10 @@ export default function VolunteerPage() {
                     </div>
                     <div>
                       <div className="font-bold text-sm text-gray-900">
-                        Grassroots Community Leadership
+                        <ContentText field="volunteer.grassroots-community-leadership" fallback={"Grassroots Community Leadership"} />
                       </div>
                       <div className="text-xs text-gray-600 mt-0.5">
-                        Work side-by-side with experienced social workers and make a quantifiable difference.
+                        <ContentText field="volunteer.work-side-by-side-with-experienced" fallback={"Work side-by-side with experienced social workers and make a quantifiable difference."} />
                       </div>
                     </div>
                   </div>
@@ -135,34 +128,34 @@ export default function VolunteerPage() {
               {/* Sample Open Roles */}
               <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm space-y-4">
                 <h3 className="text-lg font-bold text-gray-900">
-                  Featured Volunteer Roles
+                  <ContentText field="volunteer.featured-volunteer-roles" fallback={"Featured Volunteer Roles"} />
                 </h3>
                 <div className="space-y-3">
                   <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-sm text-gray-900">
-                        Weekend Remedial Education Mentor
+                        <ContentText field="volunteer.weekend-remedial-education-mentor" fallback={"Weekend Remedial Education Mentor"} />
                       </span>
                       <span className="text-[11px] font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">
-                        Delhi NCR
+                        <ContentText field="volunteer.delhi-ncr" fallback={"Delhi NCR"} />
                       </span>
                     </div>
                     <p className="text-xs text-gray-600 mt-1">
-                      Teach primary math and reading to slum learners using smart tablet modules.
+                      <ContentText field="volunteer.teach-primary-math-and-reading-to" fallback={"Teach primary math and reading to slum learners using smart tablet modules."} />
                     </p>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-sm text-gray-900">
-                        Community Kitchen Logistics Lead
+                        <ContentText field="volunteer.community-kitchen-logistics-lead" fallback={"Community Kitchen Logistics Lead"} />
                       </span>
                       <span className="text-[11px] font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">
-                        Mumbai
+                        <ContentText field="volunteer.mumbai" fallback={"Mumbai"} />
                       </span>
                     </div>
                     <p className="text-xs text-gray-600 mt-1">
-                      Supervise hygienic packing and distribution of hot meals for morning shifts.
+                      <ContentText field="volunteer.supervise-hygienic-packing-and-distribution-of" fallback={"Supervise hygienic packing and distribution of hot meals for morning shifts."} />
                     </p>
                   </div>
                 </div>
@@ -178,12 +171,10 @@ export default function VolunteerPage() {
                       <CheckCircle2 className="w-10 h-10" />
                     </div>
                     <h2 className="text-2xl font-extrabold text-gray-900">
-                      Application Received!
+                      <ContentText field="volunteer.application-received" fallback={"Application Received!"} />
                     </h2>
                     <p className="text-sm text-gray-600 max-w-sm mx-auto">
-                      Thank you for volunteering with Gropto Foundation. Your application has
-                      been entered into our coordinator pipeline. We will review your profile
-                      and schedule a brief virtual orientation.
+                      <ContentText field="volunteer.thank-you-for-volunteering-with-gropto" fallback={"Thank you for volunteering with Gropto Foundation. Your application has been entered into our coordinator pipeline. We will review your profile and schedule a brief virtual orientation."} />
                     </p>
                     <button
                       type="button"
@@ -197,18 +188,21 @@ export default function VolunteerPage() {
                           skills: "",
                           availability: "Weekends (4-6 hrs)",
                           preferredLocation: "Delhi NCR",
+                          dateOfBirth: "",
+                          fatherName: "",
+                          residentialAddress: "",
                           notes: "",
                         });
                       }}
                       className="mt-4 text-xs font-bold text-brand-600 hover:underline"
                     >
-                      Submit another application →
+                      <ContentText field="volunteer.submit-another-application" fallback={"Submit another application →"} />
                     </button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <h3 className="text-xl font-extrabold text-gray-900 mb-2">
-                      Volunteer Application Form
+                      <ContentText field="volunteer.volunteer-application-form" fallback={"Volunteer Application Form"} />
                     </h3>
 
                     {errorMsg && (
@@ -219,7 +213,7 @@ export default function VolunteerPage() {
 
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1">
-                        Full Name *
+                        <ContentText field="volunteer.full-name" fallback={"Full Name *"} />
                       </label>
                       <input
                         type="text"
@@ -236,7 +230,7 @@ export default function VolunteerPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold text-gray-700 mb-1">
-                          Email Address *
+                          <ContentText field="volunteer.email-address" fallback={"Email Address *"} />
                         </label>
                         <input
                           type="email"
@@ -252,7 +246,7 @@ export default function VolunteerPage() {
 
                       <div>
                         <label className="block text-xs font-bold text-gray-700 mb-1">
-                          Phone Number *
+                          <ContentText field="volunteer.phone-number" fallback={"Phone Number *"} />
                         </label>
                         <input
                           type="tel"
@@ -267,10 +261,29 @@ export default function VolunteerPage() {
                       </div>
                     </div>
 
+                    <fieldset className="space-y-4 rounded-xl border border-gray-200 p-4">
+                      <legend className="px-2 text-sm font-bold text-gray-900">Certificate details</legend>
+                      <p className="text-xs text-gray-600">These details are optional and only visible to authorised staff.</p>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <label className="block text-xs font-bold text-gray-700">
+                          Date of birth
+                          <input type="date" name="dateOfBirth" value={formData.dateOfBirth} onChange={(e) => setFormData({ ...formData, dateOfBirth: e.target.value })} className="mt-1 block w-full rounded-xl border-gray-300 px-3 py-2.5 text-sm" />
+                        </label>
+                        <label className="block text-xs font-bold text-gray-700">
+                          Father's name
+                          <input type="text" name="fatherName" maxLength={100} value={formData.fatherName} onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })} className="mt-1 block w-full rounded-xl border-gray-300 px-3 py-2.5 text-sm" />
+                        </label>
+                      </div>
+                      <label className="block text-xs font-bold text-gray-700">
+                        Residential address
+                        <textarea name="residentialAddress" autoComplete="street-address" maxLength={300} rows={2} value={formData.residentialAddress} onChange={(e) => setFormData({ ...formData, residentialAddress: e.target.value })} className="mt-1 block w-full rounded-xl border-gray-300 px-3 py-2.5 text-sm" />
+                      </label>
+                    </fieldset>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold text-gray-700 mb-1">
-                          Preferred City Location
+                          <ContentText field="volunteer.preferred-city-location" fallback={"Preferred City Location"} />
                         </label>
                         <select
                           value={formData.preferredLocation}
@@ -279,18 +292,18 @@ export default function VolunteerPage() {
                           }
                           className="w-full rounded-xl border-gray-300 py-2.5 px-3.5 text-sm focus:border-brand-500 focus:ring-brand-500 bg-gray-50/50"
                         >
-                          <option value="Delhi NCR">Delhi NCR</option>
-                          <option value="Mumbai">Mumbai</option>
-                          <option value="Bengaluru">Bengaluru</option>
-                          <option value="Lucknow">Lucknow</option>
-                          <option value="Jaipur">Jaipur</option>
-                          <option value="Remote / Virtual">Remote / Virtual</option>
+                          <option value="Delhi NCR"><ContentText field="volunteer.delhi-ncr-2" fallback={"Delhi NCR"} /></option>
+                          <option value="Mumbai"><ContentText field="volunteer.mumbai-2" fallback={"Mumbai"} /></option>
+                          <option value="Bengaluru"><ContentText field="volunteer.bengaluru" fallback={"Bengaluru"} /></option>
+                          <option value="Lucknow"><ContentText field="volunteer.lucknow" fallback={"Lucknow"} /></option>
+                          <option value="Jaipur"><ContentText field="volunteer.jaipur" fallback={"Jaipur"} /></option>
+                          <option value="Remote / Virtual"><ContentText field="volunteer.remote-virtual" fallback={"Remote / Virtual"} /></option>
                         </select>
                       </div>
 
                       <div>
                         <label className="block text-xs font-bold text-gray-700 mb-1">
-                          Weekly Availability
+                          <ContentText field="volunteer.weekly-availability" fallback={"Weekly Availability"} />
                         </label>
                         <select
                           value={formData.availability}
@@ -299,17 +312,17 @@ export default function VolunteerPage() {
                           }
                           className="w-full rounded-xl border-gray-300 py-2.5 px-3.5 text-sm focus:border-brand-500 focus:ring-brand-500 bg-gray-50/50"
                         >
-                          <option value="Weekends (4-6 hrs)">Weekends (4-6 hrs)</option>
-                          <option value="Weekdays (Evenings)">Weekdays (Evenings)</option>
-                          <option value="Full-time Internship">Full-time Fellowship/Internship</option>
-                          <option value="Flexible On-Call">Flexible / Emergency On-Call</option>
+                          <option value="Weekends (4-6 hrs)"><ContentText field="volunteer.weekends-4-6-hrs" fallback={"Weekends (4-6 hrs)"} /></option>
+                          <option value="Weekdays (Evenings)"><ContentText field="volunteer.weekdays-evenings" fallback={"Weekdays (Evenings)"} /></option>
+                          <option value="Full-time Internship"><ContentText field="volunteer.full-time-fellowship-internship" fallback={"Full-time Fellowship/Internship"} /></option>
+                          <option value="Flexible On-Call"><ContentText field="volunteer.flexible-emergency-on-call" fallback={"Flexible / Emergency On-Call"} /></option>
                         </select>
                       </div>
                     </div>
 
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1">
-                        Skills & Background
+                        <ContentText field="volunteer.skills-background" fallback={"Skills & Background"} />
                       </label>
                       <input
                         type="text"
@@ -324,7 +337,7 @@ export default function VolunteerPage() {
 
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1">
-                        Brief Statement of Purpose / Notes
+                        <ContentText field="volunteer.brief-statement-of-purpose-notes" fallback={"Brief Statement of Purpose / Notes"} />
                       </label>
                       <textarea
                         rows={3}

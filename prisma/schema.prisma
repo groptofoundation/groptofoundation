@@ -1,6 +1,6 @@
-// Prisma Schema for Gropto Foundation Digital Platform
+// Prisma Schema for Gropto Foundation Digital Platform (MongoDB version)
 datasource db {
-  provider = "sqlite"
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
 
@@ -9,22 +9,24 @@ generator client {
 }
 
 model User {
-  id           String      @id @default(uuid())
+  id           String     @id @default(auto()) @map("_id") @db.ObjectId
   name         String
-  email        String      @unique
+  email        String     @unique
   passwordHash String
-  roleId       String
-  role         Role        @relation(fields: [roleId], references: [id])
-  status       String      @default("ACTIVE") // ACTIVE, INACTIVE
-  createdAt    DateTime    @default(now())
-  updatedAt    DateTime    @updatedAt
+  roleId       String     @db.ObjectId
+  role         Role       @relation(fields: [roleId], references: [id])
+  status       String     @default("ACTIVE") // ACTIVE, INACTIVE
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
   auditLogs    AuditLog[]
-  leads        CrmLead[]   @relation("LeadOwner")
-  tasks        Task[]      @relation("TaskAssignee")
+  leads        CrmLead[]  @relation("LeadOwner")
+  tasks        Task[]     @relation("TaskAssignee")
+
+  @@index([roleId])
 }
 
 model Role {
-  id          String   @id @default(uuid())
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
   name        String   @unique // SUPER_ADMIN, OPERATIONS_ADMIN, CONTENT_MANAGER, FINANCE_MANAGER, CRM_VOLUNTEER_MANAGER
   label       String
   description String
@@ -34,8 +36,8 @@ model Role {
 }
 
 model AuditLog {
-  id        String   @id @default(uuid())
-  userId    String?
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String?  @db.ObjectId
   user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
   userName  String
   action    String   // LOGIN, LOGOUT, CREATE, UPDATE, DELETE, EXPORT, REFUND, STATUS_CHANGE
@@ -44,10 +46,13 @@ model AuditLog {
   details   String?  // JSON string
   ipAddress String?
   createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
 }
 
 model Setting {
-  id          String   @id @default(uuid())
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
   key         String   @unique
   value       String   // Text or JSON
   description String?
@@ -55,45 +60,45 @@ model Setting {
 }
 
 model Location {
-  id          String   @id @default(uuid())
-  name        String   // e.g. "Delhi NCR", "Mumbai"
-  slug        String   @unique
-  state       String
-  address     String
-  phone       String
-  email       String
-  leadPerson  String?
-  mapUrl      String?
-  isActive    Boolean  @default(true)
-  sortOrder   Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  name       String   // e.g. "Delhi NCR", "Mumbai"
+  slug       String   @unique
+  state      String
+  address    String
+  phone      String
+  email      String
+  leadPerson String?
+  mapUrl     String?
+  isActive   Boolean  @default(true)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
 
 model Programme {
-  id          String    @id @default(uuid())
+  id          String     @id @default(auto()) @map("_id") @db.ObjectId
   title       String
-  slug        String    @unique
+  slug        String     @unique
   tagline     String?
   description String
-  category    String    // Education, Nutrition, Healthcare, Livelihood, Disaster Relief
-  iconName    String    @default("HeartHandshake")
+  category    String     // Education, Nutrition, Healthcare, Livelihood, Disaster Relief
+  iconName    String     @default("HeartHandshake")
   image       String
-  objectives  String?   // JSON or Markdown
-  activities  String?   // JSON or Markdown
+  objectives  String?    // JSON or Markdown
+  activities  String?    // JSON or Markdown
   location    String?
-  outcomes    String?   // JSON or Markdown
-  featured    Boolean   @default(false)
-  status      String    @default("PUBLISHED") // DRAFT, REVIEW, PUBLISHED, ARCHIVED
-  sortOrder   Int       @default(0)
+  outcomes    String?    // JSON or Markdown
+  featured    Boolean    @default(false)
+  status      String     @default("PUBLISHED") // DRAFT, REVIEW, PUBLISHED, ARCHIVED
+  sortOrder   Int        @default(0)
   projects    Project[]
   campaigns   Campaign[]
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
 }
 
 model Project {
-  id          String     @id @default(uuid())
+  id          String     @id @default(auto()) @map("_id") @db.ObjectId
   title       String
   slug        String     @unique
   summary     String
@@ -103,98 +108,112 @@ model Project {
   gallery     String?    // JSON array of image URLs
   status      String     @default("PUBLISHED") // DRAFT, PUBLISHED
   featured    Boolean    @default(false)
-  programmeId String?
+  programmeId String?    @db.ObjectId
   programme   Programme? @relation(fields: [programmeId], references: [id], onDelete: SetNull)
   completedAt DateTime?
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
+
+  @@index([programmeId])
 }
 
 model Campaign {
-  id          String     @id @default(uuid())
+  id          String           @id @default(auto()) @map("_id") @db.ObjectId
   title       String
-  slug        String     @unique
+  slug        String           @unique
   category    String
   description String
   story       String
   image       String
   goalAmount  Float
-  status      String     @default("ACTIVE") // DRAFT, PENDING, ACTIVE, PAUSED, COMPLETED, ARCHIVED
-  startDate   DateTime   @default(now())
+  status      String           @default("ACTIVE") // DRAFT, PENDING, ACTIVE, PAUSED, COMPLETED, ARCHIVED
+  startDate   DateTime         @default(now())
   endDate     DateTime?
-  useOfFunds  String?    // Breakdown of fund utilization
-  programmeId String?
-  programme   Programme? @relation(fields: [programmeId], references: [id], onDelete: SetNull)
+  useOfFunds  String?          // Breakdown of fund utilization
+  programmeId String?          @db.ObjectId
+  programme   Programme?       @relation(fields: [programmeId], references: [id], onDelete: SetNull)
   donations   Donation[]
   updates     CampaignUpdate[]
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@index([programmeId])
 }
 
 model CampaignUpdate {
-  id         String   @id @default(uuid())
-  campaignId String
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  campaignId String   @db.ObjectId
   campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   title      String
   content    String
   imageUrl   String?
   createdAt  DateTime @default(now())
+
+  @@index([campaignId])
 }
 
 model Donation {
-  id                 String    @id @default(uuid())
-  publicRef          String    @unique // Non-sequential public receipt code, e.g. GRP-2026-XXXX
-  campaignId         String?
-  campaign           Campaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
-  donorName          String
-  donorEmail         String
-  donorPhone         String
-  donorPan           String?
-  donorAddress       String?
-  amount             Float
-  currency           String    @default("INR")
-  status             String    @default("PENDING") // INITIATED, PENDING, SUCCESSFUL, FAILED, REFUNDED
-  paymentMode        String    @default("GATEWAY") // GATEWAY, OFFLINE_CASH, OFFLINE_CHEQUE, OFFLINE_BANK
-  gatewayOrderId     String?
-  gatewayPaymentId   String?
-  gatewaySignature   String?
-  offlineProofUrl    String?
-  offlineApproved    Boolean   @default(false)
-  offlineApprovedBy  String?
-  receiptNumber      String?   @unique
-  refundReason       String?
-  refundDate         DateTime?
-  createdAt          DateTime  @default(now())
-  updatedAt          DateTime  @updatedAt
-  contactId          String?
-  contact            Contact?  @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  id                String    @id @default(auto()) @map("_id") @db.ObjectId
+  publicRef         String    @unique // Non-sequential public receipt code, e.g. GRP-2026-XXXX
+  campaignId        String?   @db.ObjectId
+  campaign          Campaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  donorName         String
+  donorEmail        String
+  donorPhone        String
+  donorPan          String?
+  donorAddress      String?
+  amount            Float
+  currency          String    @default("INR")
+  status            String    @default("PENDING") // INITIATED, PENDING, SUCCESSFUL, FAILED, REFUNDED
+  paymentMode       String    @default("GATEWAY") // GATEWAY, OFFLINE_CASH, OFFLINE_CHEQUE, OFFLINE_BANK
+  gatewayOrderId    String?
+  gatewayPaymentId  String?
+  gatewaySignature  String?
+  offlineProofUrl   String?
+  offlineApproved   Boolean   @default(false)
+  offlineApprovedBy String?
+  // NOTE: @unique removed on purpose. MongoDB unique index allows only ONE
+  // document with null/missing value, so multiple donations without a receipt
+  // number yet would fail. Uniqueness must be ensured in code when generating it.
+  receiptNumber     String?
+  refundReason      String?
+  refundDate        DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  contactId         String?   @db.ObjectId
+  contact           Contact?  @relation(fields: [contactId], references: [id], onDelete: SetNull)
+
+  @@index([campaignId])
+  @@index([contactId])
+  @@index([receiptNumber])
+  @@index([status])
 }
 
 model Contact {
-  id           String          @id @default(uuid())
+  id           String        @id @default(auto()) @map("_id") @db.ObjectId
   name         String
-  email        String          @unique
+  email        String        @unique
   phone        String?
   organization String?
-  type         String          @default("DONOR") // DONOR, VOLUNTEER, CSR, GENERAL_ENQUIRY, PROGRAMME_INTEREST
+  type         String        @default("DONOR") // DONOR, VOLUNTEER, CSR, GENERAL_ENQUIRY, PROGRAMME_INTEREST
   notes        String?
   donations    Donation[]
   leads        CrmLead[]
   activities   CrmActivity[]
   tasks        Task[]
-  createdAt    DateTime        @default(now())
-  updatedAt    DateTime        @updatedAt
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
 }
 
 model CrmLead {
-  id               String        @id @default(uuid())
-  contactId        String
+  id               String        @id @default(auto()) @map("_id") @db.ObjectId
+  contactId        String        @db.ObjectId
   contact          Contact       @relation(fields: [contactId], references: [id], onDelete: Cascade)
   title            String
   source           String        @default("WEBSITE_FORM") // DONATION, VOLUNTEER_FORM, CSR_FORM, CONTACT_PAGE, DIRECT
   stage            String        @default("NEW") // NEW, ASSIGNED, CONTACTED, QUALIFIED, PROPOSAL, CONVERTED, CLOSED_LOST
   priority         String        @default("MEDIUM") // LOW, MEDIUM, HIGH, URGENT
-  ownerId          String?
+  ownerId          String?       @db.ObjectId
   owner            User?         @relation("LeadOwner", fields: [ownerId], references: [id], onDelete: SetNull)
   nextFollowUpDate DateTime?
   estimatedValue   Float?
@@ -202,37 +221,47 @@ model CrmLead {
   activities       CrmActivity[]
   createdAt        DateTime      @default(now())
   updatedAt        DateTime      @updatedAt
+
+  @@index([contactId])
+  @@index([ownerId])
+  @@index([stage])
 }
 
 model CrmActivity {
-  id          String    @id @default(uuid())
-  contactId   String
-  contact     Contact   @relation(fields: [contactId], references: [id], onDelete: Cascade)
-  leadId      String?
-  lead        CrmLead?  @relation(fields: [leadId], references: [id], onDelete: SetNull)
-  type        String    // CALL, EMAIL, MEETING, WHATSAPP, NOTE, STATUS_CHANGE
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  contactId   String   @db.ObjectId
+  contact     Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  leadId      String?  @db.ObjectId
+  lead        CrmLead? @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  type        String   // CALL, EMAIL, MEETING, WHATSAPP, NOTE, STATUS_CHANGE
   description String
   performedBy String
-  createdAt   DateTime  @default(now())
+  createdAt   DateTime @default(now())
+
+  @@index([contactId])
+  @@index([leadId])
 }
 
 model Task {
-  id          String    @id @default(uuid())
-  title       String
-  description String?
-  contactId   String?
-  contact     Contact?  @relation(fields: [contactId], references: [id], onDelete: SetNull)
-  assignedToId String?
-  assignedTo  User?     @relation("TaskAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
-  dueDate     DateTime?
-  priority    String    @default("MEDIUM") // LOW, MEDIUM, HIGH
-  status      String    @default("PENDING") // PENDING, COMPLETED, CANCELLED
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  id           String    @id @default(auto()) @map("_id") @db.ObjectId
+  title        String
+  description  String?
+  contactId    String?   @db.ObjectId
+  contact      Contact?  @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  assignedToId String?   @db.ObjectId
+  assignedTo   User?     @relation("TaskAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  dueDate      DateTime?
+  priority     String    @default("MEDIUM") // LOW, MEDIUM, HIGH
+  status       String    @default("PENDING") // PENDING, COMPLETED, CANCELLED
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([contactId])
+  @@index([assignedToId])
 }
 
 model VolunteerOpportunity {
-  id           String                 @id @default(uuid())
+  id           String                 @id @default(auto()) @map("_id") @db.ObjectId
   title        String
   slug         String                 @unique
   roleType     String                 // On-site, Remote, Hybrid
@@ -249,8 +278,8 @@ model VolunteerOpportunity {
 }
 
 model VolunteerApplication {
-  id                String                @id @default(uuid())
-  opportunityId     String?
+  id                String                @id @default(auto()) @map("_id") @db.ObjectId
+  opportunityId     String?               @db.ObjectId
   opportunity       VolunteerOpportunity? @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
   applicantName     String
   email             String
@@ -258,6 +287,9 @@ model VolunteerApplication {
   skills            String
   availability      String                // Weekends, Full-time, 10 hrs/week
   preferredLocation String
+  dateOfBirth       String?
+  fatherName        String?
+  residentialAddress String?
   cvUrl             String?
   notes             String?
   stage             String                @default("NEW") // NEW, SCREENING, SHORTLISTED, APPROVED, REJECTED
@@ -265,12 +297,16 @@ model VolunteerApplication {
   certificate       Certificate?
   createdAt         DateTime              @default(now())
   updatedAt         DateTime              @updatedAt
+
+  @@index([opportunityId])
 }
 
 model Certificate {
-  id            String                @id @default(uuid())
+  id            String                @id @default(auto()) @map("_id") @db.ObjectId
   token         String                @unique // Non-guessable cryptographically secure token e.g. GRP-CRT-9X7B2K4L
-  applicationId String?               @unique
+  // NOTE: @unique is required here for the 1-to-1 relation, but in MongoDB only ONE
+  // certificate can exist with applicationId = null. Always link a certificate to an application.
+  applicationId String?               @unique @db.ObjectId
   application   VolunteerApplication? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
   recipientName String
   roleTitle     String
@@ -287,50 +323,50 @@ model Certificate {
 }
 
 model PartnerOrganisation {
-  id            String   @id @default(uuid())
-  name          String
-  sector        String   // Corporate CSR, Academic, NGO Partner, Healthcare
-  website       String?
-  logoUrl       String?
-  isFeatured    Boolean  @default(true)
-  permissionOnFile Boolean @default(true)
-  createdAt     DateTime @default(now())
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  name             String
+  sector           String   // Corporate CSR, Academic, NGO Partner, Healthcare
+  website          String?
+  logoUrl          String?
+  isFeatured       Boolean  @default(true)
+  permissionOnFile Boolean  @default(true)
+  createdAt        DateTime @default(now())
 }
 
 model PartnerEnquiry {
-  id             String   @id @default(uuid())
-  orgName        String
-  contactPerson  String
-  designation    String?
-  email          String
-  phone          String
-  sector         String
-  interestArea   String
-  budgetBand     String?  // e.g. "< 5 Lakhs", "5-25 Lakhs", "25 Lakhs - 1 Cr", "> 1 Cr"
-  message        String
-  status         String   @default("NEW") // NEW, CONTACTED, PROPOSAL, PARTNERED, CLOSED
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  orgName       String
+  contactPerson String
+  designation   String?
+  email         String
+  phone         String
+  sector        String
+  interestArea  String
+  budgetBand    String?  // e.g. "< 5 Lakhs", "5-25 Lakhs", "25 Lakhs - 1 Cr", "> 1 Cr"
+  message       String
+  status        String   @default("NEW") // NEW, CONTACTED, PROPOSAL, PARTNERED, CLOSED
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }
 
 model Event {
-  id              String              @id @default(uuid())
-  title           String
-  slug            String              @unique
-  description     String
-  location        String
-  eventDate       DateTime
-  capacity        Int                 @default(100)
-  image           String
-  status          String              @default("UPCOMING") // UPCOMING, ONGOING, COMPLETED, CANCELLED
-  registrations   EventRegistration[]
-  createdAt       DateTime            @default(now())
-  updatedAt       DateTime            @updatedAt
+  id            String              @id @default(auto()) @map("_id") @db.ObjectId
+  title         String
+  slug          String              @unique
+  description   String
+  location      String
+  eventDate     DateTime
+  capacity      Int                 @default(100)
+  image         String
+  status        String              @default("UPCOMING") // UPCOMING, ONGOING, COMPLETED, CANCELLED
+  registrations EventRegistration[]
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
 }
 
 model EventRegistration {
-  id           String   @id @default(uuid())
-  eventId      String
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  eventId      String   @db.ObjectId
   event        Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
   attendeeName String
   email        String
@@ -338,10 +374,12 @@ model EventRegistration {
   status       String   @default("CONFIRMED") // CONFIRMED, ATTENDED, CANCELLED
   checkedIn    Boolean  @default(false)
   createdAt    DateTime @default(now())
+
+  @@index([eventId])
 }
 
 model BlogPost {
-  id          String   @id @default(uuid())
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
   title       String
   slug        String   @unique
   excerpt     String
@@ -356,7 +394,7 @@ model BlogPost {
 }
 
 model GalleryAlbum {
-  id          String   @id @default(uuid())
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
   title       String
   description String?
   category    String   // Education, Health, Relief, Events
@@ -367,7 +405,7 @@ model GalleryAlbum {
 }
 
 model Testimonial {
-  id           String   @id @default(uuid())
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
   reviewerName String
   roleOrTitle  String   // e.g. "Monthly Donor", "Community Beneficiary", "Corporate Partner"
   rating       Int      @default(5)
@@ -379,7 +417,7 @@ model Testimonial {
 }
 
 model ImpactIndicator {
-  id               String   @id @default(uuid())
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
   metric           String   // e.g. "Meals Served", "Children Educated", "Health Camps", "Volunteers Mobilized"
   unit             String   // e.g. "+", "K+", "Cities"
   target           Float
@@ -394,15 +432,28 @@ model ImpactIndicator {
 }
 
 model TeamMember {
-  id          String   @id @default(uuid())
-  name        String
-  designation String
-  bio         String
-  photoUrl    String
-  linkedinUrl String?
-  isLeadership Boolean @default(false)
-  isApproved  Boolean  @default(true)
-  sortOrder   Int      @default(0)
-  createdAt   DateTime @default(now())
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  designation  String
+  bio          String
+  photoUrl     String
+  linkedinUrl  String?
+  isLeadership Boolean  @default(false)
+  isApproved   Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
 }
 
+model VolunteerEmail {
+  id               String   @id @map("_id")
+  event            String
+  applicationId    String   @db.ObjectId
+  recipient        String
+  recipientName    String
+  certificateToken String?
+  status           String   @default("PENDING")
+  nextAttemptAt    DateTime @default(now())
+  attempts         Int      @default(0)
+  sentAt           DateTime?
+  createdAt        DateTime @default(now())
+}

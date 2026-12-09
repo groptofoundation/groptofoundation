@@ -1,5 +1,6 @@
 "use client";
 
+import { ContentText, useWebsiteContent } from "@/components/WebsiteContent";
 import { useState } from "react";
 import PublicLayout from "@/components/PublicLayout";
 import { formatCurrency } from "@/lib/utils";
@@ -15,6 +16,7 @@ import {
 } from "lucide-react";
 
 export default function CelebratePage() {
+  const content = useWebsiteContent();
   const packages = [
     {
       id: "pkg-1",
@@ -40,9 +42,15 @@ export default function CelebratePage() {
       color: "from-emerald-600 to-teal-700",
       description: "Distribute 50 school bags containing notebooks, geometry sets, storybooks, and water bottles in your name.",
     },
-  ];
+  ].map((pkg) => ({
+    ...pkg,
+    title: content[`celebrate.${pkg.id}.title`] ?? pkg.title,
+    price: Number(content[`celebrate.${pkg.id}.price`] ?? pkg.price),
+    description: content[`celebrate.${pkg.id}.description`] ?? pkg.description,
+  }));
 
-  const [selectedPackage, setSelectedPackage] = useState(packages[1].title);
+  const [selectedPackageId, setSelectedPackageId] = useState(packages[1].id);
+  const selectedPackage = packages.find(({ id }) => id === selectedPackageId) ?? packages[1];
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -67,7 +75,7 @@ export default function CelebratePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          packageChosen: selectedPackage,
+          packageChosen: selectedPackage.title,
         }),
       });
 
@@ -88,14 +96,13 @@ export default function CelebratePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs uppercase font-extrabold tracking-widest text-brand-600">
-              Meaningful Milestones
+              <ContentText field="celebrate.meaningful-milestones" fallback={"Meaningful Milestones"} />
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 mt-2">
-              Celebrate With Us
+              <ContentText field="celebrate.celebrate-with-us" fallback={"Celebrate With Us"} />
             </h1>
             <p className="mt-3 text-base text-gray-600">
-              Turn your birthdays, wedding anniversaries, or remembrance days into an occasion of
-              joy for hundreds of underprivileged children. You receive photos and video updates from the drive!
+              <ContentText field="celebrate.turn-your-birthdays-wedding-anniversaries-or" fallback={"Turn your birthdays, wedding anniversaries, or remembrance days into an occasion of joy for hundreds of underprivileged children. You receive photos and video updates from the drive!"} />
             </p>
           </div>
 
@@ -103,11 +110,11 @@ export default function CelebratePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             {packages.map((pkg) => {
               const IconComp = pkg.icon;
-              const isSelected = selectedPackage === pkg.title;
+              const isSelected = selectedPackageId === pkg.id;
               return (
                 <div
                   key={pkg.id}
-                  onClick={() => setSelectedPackage(pkg.title)}
+                  onClick={() => setSelectedPackageId(pkg.id)}
                   className={`cursor-pointer rounded-3xl p-6 sm:p-8 border-2 transition-all duration-300 relative overflow-hidden flex flex-col justify-between ${
                     isSelected
                       ? "border-brand-500 bg-white shadow-xl shadow-brand-500/10 scale-102"
@@ -136,7 +143,7 @@ export default function CelebratePage() {
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-gray-500">
-                    <span>Includes Photo Report</span>
+                    <span><ContentText field="celebrate.includes-photo-report" fallback={"Includes Photo Report"} /></span>
                     <span className={isSelected ? "text-brand-600 font-extrabold" : ""}>
                       {isSelected ? "Selected ✓" : "Click to select"}
                     </span>
@@ -154,18 +161,17 @@ export default function CelebratePage() {
                   <CheckCircle2 className="w-10 h-10" />
                 </div>
                 <h2 className="text-2xl font-extrabold text-gray-900">
-                  Celebration Drive Booked!
+                  <ContentText field="celebrate.celebration-drive-booked" fallback={"Celebration Drive Booked!"} />
                 </h2>
                 <p className="text-sm text-gray-600 max-w-sm mx-auto">
-                  Thank you for sharing your special milestone with Gropto Foundation. Our team
-                  will call you to coordinate the distribution slot, banners, and location logistics.
+                  <ContentText field="celebrate.thank-you-for-sharing-your-special" fallback={"Thank you for sharing your special milestone with Gropto Foundation. Our team will call you to coordinate the distribution slot, banners, and location logistics."} />
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
                   className="mt-4 text-xs font-bold text-brand-600 hover:underline"
                 >
-                  Book another occasion →
+                  <ContentText field="celebrate.book-another-occasion" fallback={"Book another occasion →"} />
                 </button>
               </div>
             ) : (
@@ -173,12 +179,12 @@ export default function CelebratePage() {
                 <div className="flex items-center gap-2 mb-2">
                   <CalendarHeart className="w-5 h-5 text-brand-500" />
                   <h3 className="text-xl font-extrabold text-gray-900">
-                    Reserve Your Celebration Date
+                    <ContentText field="celebrate.reserve-your-celebration-date" fallback={"Reserve Your Celebration Date"} />
                   </h3>
                 </div>
 
                 <div className="text-xs text-brand-700 bg-brand-50 p-3 rounded-xl border border-brand-200 font-semibold">
-                  Selected Package: {selectedPackage}
+                  <ContentText field="celebrate.selected-package" fallback={"Selected Package: "} />{selectedPackage.title}
                 </div>
 
                 {errorMsg && (
@@ -189,7 +195,7 @@ export default function CelebratePage() {
 
                 <div>
                   <label className="block text-xs font-bold text-gray-700 mb-1">
-                    Your Full Name *
+                    <ContentText field="celebrate.your-full-name" fallback={"Your Full Name *"} />
                   </label>
                   <input
                     type="text"
@@ -204,7 +210,7 @@ export default function CelebratePage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1">
-                      Email Address *
+                      <ContentText field="celebrate.email-address" fallback={"Email Address *"} />
                     </label>
                     <input
                       type="email"
@@ -218,7 +224,7 @@ export default function CelebratePage() {
 
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1">
-                      Phone Number *
+                      <ContentText field="celebrate.phone-number" fallback={"Phone Number *"} />
                     </label>
                     <input
                       type="tel"
@@ -234,7 +240,7 @@ export default function CelebratePage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1">
-                      Occasion
+                      <ContentText field="celebrate.occasion" fallback={"Occasion"} />
                     </label>
                     <select
                       value={formData.occasion}
@@ -243,17 +249,17 @@ export default function CelebratePage() {
                       }
                       className="w-full rounded-xl border-gray-300 py-2.5 px-3.5 text-sm focus:border-brand-500 focus:ring-brand-500 bg-gray-50/50"
                     >
-                      <option value="Birthday">Birthday</option>
-                      <option value="Wedding Anniversary">Wedding Anniversary</option>
-                      <option value="In Memory of a Loved One">Remembrance / Memorial</option>
-                      <option value="Job / Career Milestone">Job / Career Milestone</option>
-                      <option value="Festive / Other">Festive / Other Occasion</option>
+                      <option value="Birthday"><ContentText field="celebrate.birthday" fallback={"Birthday"} /></option>
+                      <option value="Wedding Anniversary"><ContentText field="celebrate.wedding-anniversary" fallback={"Wedding Anniversary"} /></option>
+                      <option value="In Memory of a Loved One"><ContentText field="celebrate.remembrance-memorial" fallback={"Remembrance / Memorial"} /></option>
+                      <option value="Job / Career Milestone"><ContentText field="celebrate.job-career-milestone" fallback={"Job / Career Milestone"} /></option>
+                      <option value="Festive / Other"><ContentText field="celebrate.festive-other-occasion" fallback={"Festive / Other Occasion"} /></option>
                     </select>
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1">
-                      Preferred Date *
+                      <ContentText field="celebrate.preferred-date" fallback={"Preferred Date *"} />
                     </label>
                     <input
                       type="date"
@@ -269,7 +275,7 @@ export default function CelebratePage() {
 
                 <div>
                   <label className="block text-xs font-bold text-gray-700 mb-1">
-                    Special Message / Distribution City Preference
+                    <ContentText field="celebrate.special-message-distribution-city-preference" fallback={"Special Message / Distribution City Preference"} />
                   </label>
                   <textarea
                     rows={3}

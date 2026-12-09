@@ -28,7 +28,6 @@ export interface WorkMediaItem {
 export interface DonationInfoConfig {
   headline: string;
   instructions: string;
-  upiId: string;
   bankName: string;
   accountName: string;
   accountNumber: string;
@@ -58,12 +57,14 @@ export interface SiteConfig {
   contactInfo: ContactInfoConfig;
 }
 
+export const DEFAULT_INSTAGRAM_URL = "https://www.instagram.com/groptofoundation";
+
 export const DEFAULT_SOCIAL_LINKS: SocialLinkItem[] = [
   {
     id: "soc-instagram",
     platform: "instagram",
     label: "Instagram (@gropto.officials)",
-    url: "https://www.instagram.com/gropto.officials?fqnt=MW41YTZ6bzVqdnV2bA==",
+    url: DEFAULT_INSTAGRAM_URL,
     showInFooter: true,
     showInSocialRail: true,
     showInContact: true,
@@ -132,9 +133,9 @@ export const DEFAULT_WORK_MEDIA: WorkMediaItem[] = [
   {
     id: "media-4",
     type: "image",
-    url: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb7?auto=format&fit=crop&w=600&q=80",
+    url: "/campaigns/winter-relief.jpg",
     title: "Winter Relief Drive",
-    caption: "Winter relief drive: Night distribution of thermal blankets to homeless families on Delhi streets.",
+    caption: "Thermal blankets for winter relief. Illustrative photo.",
     placements: ["homepage"],
     isActive: true,
   },
@@ -144,7 +145,6 @@ export const DEFAULT_DONATION_INFO: DonationInfoConfig = {
   headline: "Direct Contribution & Payment Details",
   instructions:
     "Support Gropto Foundation's charitable programmes securely online or via direct transfer. Share your transaction reference on WhatsApp (+91 79020 96353) or email connect@groptofoundation.org for your official receipt.",
-  upiId: "",
   bankName: "",
   accountName: "Gropto Foundation",
   accountNumber: "",

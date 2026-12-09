@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { formatCurrency, formatDate } from "@/lib/utils";
+import LeadDetails, { type Lead } from "./LeadDetails";
 import {
   Users2,
   Kanban,
@@ -18,10 +19,12 @@ import {
 } from "lucide-react";
 
 export default function AdminCrmPage() {
-  const [leads, setLeads] = useState<any[]>([]);
+  const [leads, setLeads] = useState<Lead[]>([]);
   const [contacts, setContacts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [viewMode, setViewMode] = useState<"KANBAN" | "CONTACTS">("KANBAN");
+  const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
+  const selectedLead = leads.find(({ id }) => id === selectedLeadId);
 
   const stages = [
     "NEW",
@@ -30,6 +33,7 @@ export default function AdminCrmPage() {
     "QUALIFIED",
     "PROPOSAL",
     "CONVERTED",
+    "CLOSED_LOST",
   ];
 
   const loadData = () => {
@@ -114,7 +118,7 @@ export default function AdminCrmPage() {
 
       {/* KANBAN VIEW */}
       {viewMode === "KANBAN" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 overflow-x-auto pb-6">
+        <div className="grid grid-cols-1 gap-4 pb-6 md:grid-cols-2 lg:grid-flow-col lg:grid-cols-none lg:auto-cols-[240px] lg:overflow-x-auto">
           {stages.map((stage) => {
             const stageLeads = leads.filter((l) => l.stage === stage);
             return (
@@ -138,19 +142,25 @@ export default function AdminCrmPage() {
                         key={lead.id}
                         className="bg-white border border-gray-200 hover:border-orange-200 rounded-xl p-3.5 space-y-2 shadow-sm transition-all"
                       >
-                        <div className="font-bold text-xs text-gray-900 leading-snug">
-                          {lead.title}
-                        </div>
-
-                        <div className="text-[11px] text-gray-500">
-                          {lead.contact?.name} • {lead.contact?.organization || lead.source}
-                        </div>
-
-                        {lead.estimatedValue && (
-                          <div className="text-xs font-extrabold text-emerald-600">
-                            {formatCurrency(lead.estimatedValue)}
-                          </div>
-                        )}
+                        <button
+                          type="button"
+                          aria-haspopup="dialog"
+                          onClick={() => setSelectedLeadId(lead.id)}
+                          className="block w-full rounded-md text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
+                        >
+                          <span className="flex items-start justify-between gap-2 text-xs font-bold leading-snug text-gray-900">
+                            <span className="min-w-0 break-words">{lead.title}</span>
+                            <ArrowRight className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+                          </span>
+                          <span className="mt-2 block text-[11px] text-gray-500">
+                            {lead.contact?.name} · {lead.contact?.organization || lead.source}
+                          </span>
+                          {lead.estimatedValue !== null && (
+                            <span className="mt-2 block text-xs font-extrabold text-emerald-600">
+                              {formatCurrency(lead.estimatedValue)}
+                            </span>
+                          )}
+                        </button>
 
                         {/* Quick Move Select */}
                         <div className="pt-2 border-t border-gray-100 flex items-center justify-between">
@@ -228,6 +238,7 @@ export default function AdminCrmPage() {
         </div>
       )}
       </div>
+      {selectedLead && <LeadDetails lead={selectedLead} onClose={() => setSelectedLeadId(null)} />}
     </div>
   );
 }

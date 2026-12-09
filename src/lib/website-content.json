@@ -1,0 +1,2442 @@
+[
+  {
+    "id": "home",
+    "title": "Home",
+    "url": "/",
+    "fields": [
+      {
+        "id": "home.verified-social-mission",
+        "kind": "Text",
+        "value": "Verified Social Mission"
+      },
+      {
+        "id": "home.transforming-lives",
+        "kind": "Heading",
+        "value": "Transforming lives"
+      },
+      {
+        "id": "home.with",
+        "kind": "Heading",
+        "value": "with "
+      },
+      {
+        "id": "home.radical",
+        "kind": "Text",
+        "value": "radical"
+      },
+      {
+        "id": "home.transparency",
+        "kind": "Heading",
+        "value": "transparency."
+      },
+      {
+        "id": "home.headquartered-in-agra-b-230-trans",
+        "kind": "Text",
+        "value": "Headquartered in Agra (B-230, Trans Yamuna Colony, Rambagh), Gropto Foundation is an irrevocable public educational, cultural, and charitable trust empowering communities through healthcare, education, social welfare, animal care, and public awareness."
+      },
+      {
+        "id": "home.donate-now",
+        "kind": "Text",
+        "value": "Donate Now"
+      },
+      {
+        "id": "home.join-as-volunteer",
+        "kind": "Text",
+        "value": "Join as Volunteer"
+      },
+      {
+        "id": "home.direct-field-execution",
+        "kind": "Text",
+        "value": "Direct Field Execution"
+      },
+      {
+        "id": "home.audited-evidence",
+        "kind": "Text",
+        "value": "Audited Evidence"
+      },
+      {
+        "id": "home.verifiable-e-receipts",
+        "kind": "Text",
+        "value": "Verifiable E-Receipts"
+      },
+      {
+        "id": "home.field-intervention",
+        "kind": "Text",
+        "value": "Field Intervention"
+      },
+      {
+        "id": "home.daily-nutritious-meal-distribution-in-informal",
+        "kind": "Text",
+        "value": "Daily nutritious meal distribution in informal urban settlements"
+      },
+      {
+        "id": "home.server-verified-progress",
+        "kind": "Text",
+        "value": "Server-Verified Progress"
+      },
+      {
+        "id": "home.3-8-lakh",
+        "kind": "Text",
+        "value": "3.8 Lakh+"
+      },
+      {
+        "id": "home.nutri-meals-delivered",
+        "kind": "Text",
+        "value": "Nutri-Meals Delivered"
+      },
+      {
+        "id": "home.audited",
+        "kind": "Text",
+        "value": "Audited"
+      },
+      {
+        "id": "home.rising-with-communities",
+        "kind": "Text",
+        "value": "Rising with Communities"
+      },
+      {
+        "id": "home.about-the-foundation",
+        "kind": "Text",
+        "value": "About the Foundation"
+      },
+      {
+        "id": "home.small-actions",
+        "kind": "Heading",
+        "value": "Small actions. "
+      },
+      {
+        "id": "home.lasting-change",
+        "kind": "Text",
+        "value": "Lasting change."
+      },
+      {
+        "id": "home.gropto-foundation-was-established-with-a",
+        "kind": "Text",
+        "value": "Gropto Foundation was established with a singular conviction: philanthropic work must be defensible, transparent, and direct. We partner with grassroots leaders, schools, healthcare workers, and corporate entities to eradicate childhood hunger, bring first-generation learners into smart classrooms, and provide immediate relief during climatic disasters."
+      },
+      {
+        "id": "home.100-public-fund-tracking",
+        "kind": "Text",
+        "value": "100% Public Fund Tracking"
+      },
+      {
+        "id": "home.consented-beneficiary-dignity",
+        "kind": "Text",
+        "value": "Consented Beneficiary Dignity"
+      },
+      {
+        "id": "home.multi-city-zonal-chapters",
+        "kind": "Text",
+        "value": "Multi-City Zonal Chapters"
+      },
+      {
+        "id": "home.non-sequential-qr-certificates",
+        "kind": "Text",
+        "value": "Non-Sequential QR Certificates"
+      },
+      {
+        "id": "home.discover-our-story",
+        "kind": "Text",
+        "value": "Discover Our Story"
+      },
+      {
+        "id": "home.our-impact-programmes",
+        "kind": "Text",
+        "value": "Our Impact Programmes"
+      },
+      {
+        "id": "home.our-work-on-the",
+        "kind": "Heading",
+        "value": "Our Work on the "
+      },
+      {
+        "id": "home.ground",
+        "kind": "Text",
+        "value": "Ground"
+      },
+      {
+        "id": "home.impact-created-through-action-compassion-and",
+        "kind": "Text",
+        "value": "Impact created through action, compassion and meaningful community participation."
+      },
+      {
+        "id": "home.view-all-focus-areas",
+        "kind": "Text",
+        "value": "View All Focus Areas"
+      },
+      {
+        "id": "home.explore",
+        "kind": "Text",
+        "value": "Explore"
+      },
+      {
+        "id": "home.live-campaigns",
+        "kind": "Text",
+        "value": "Live Campaigns"
+      },
+      {
+        "id": "home.support-active",
+        "kind": "Heading",
+        "value": "Support Active "
+      },
+      {
+        "id": "home.causes",
+        "kind": "Text",
+        "value": "Causes"
+      },
+      {
+        "id": "home.every-rupee-shown-below-is-aggregated",
+        "kind": "Text",
+        "value": "Every rupee shown below is aggregated solely from verified bank/gateway transactions."
+      },
+      {
+        "id": "home.view-all-appeals",
+        "kind": "Text",
+        "value": "View All Appeals"
+      },
+      {
+        "id": "home.verified-campaign",
+        "kind": "Text",
+        "value": "Verified Campaign"
+      },
+      {
+        "id": "home.raised",
+        "kind": "Text",
+        "value": " raised"
+      },
+      {
+        "id": "home.target",
+        "kind": "Text",
+        "value": "Target: "
+      },
+      {
+        "id": "home.donate-to-this-campaign",
+        "kind": "Text",
+        "value": "Donate to this Campaign"
+      },
+      {
+        "id": "home.approved-institutional-network-partner-entities",
+        "kind": "Text",
+        "value": "Approved Institutional Network & Partner Entities"
+      },
+      {
+        "id": "home.explore-csr-partnerships",
+        "kind": "Link or button",
+        "value": "Explore CSR partnerships"
+      },
+      {
+        "id": "home.our-changemakers",
+        "kind": "Text",
+        "value": "Our Changemakers"
+      },
+      {
+        "id": "home.the-heart-of",
+        "kind": "Heading",
+        "value": "The Heart of "
+      },
+      {
+        "id": "home.gropto-foundation",
+        "kind": "Text",
+        "value": "Gropto Foundation"
+      },
+      {
+        "id": "home.leadership-field-managers-and-coordinators-dedicated",
+        "kind": "Text",
+        "value": "Leadership, field managers and coordinators dedicated to accountable social action."
+      },
+      {
+        "id": "home.view-profile",
+        "kind": "Link or button",
+        "value": "View Profile →"
+      },
+      {
+        "id": "home.join-the-movement",
+        "kind": "Text",
+        "value": "Join the Movement"
+      },
+      {
+        "id": "home.volunteer-or-intern-with-gropto-foundation",
+        "kind": "Heading",
+        "value": "Volunteer or intern with Gropto Foundation"
+      },
+      {
+        "id": "home.work-with-children-support-nutrition-logistics",
+        "kind": "Text",
+        "value": "Work with children, support nutrition logistics, lead awareness drives, build leadership and earn cryptographically verified certificates."
+      },
+      {
+        "id": "home.start-volunteering",
+        "kind": "Text",
+        "value": "Start Volunteering"
+      },
+      {
+        "id": "home.celebrate-with-purpose",
+        "kind": "Text",
+        "value": "Celebrate with Purpose"
+      },
+      {
+        "id": "home.sponsor-meals-kits-groceries-or-a",
+        "kind": "Heading",
+        "value": "Sponsor meals, kits, groceries, or a special day"
+      },
+      {
+        "id": "home.make-birthdays-anniversaries-and-milestones-memorable",
+        "kind": "Text",
+        "value": "Make birthdays, anniversaries and milestones memorable by sharing hot nutritious feasts and school kits with hundreds of underprivileged children."
+      },
+      {
+        "id": "home.sponsor-a-celebration",
+        "kind": "Text",
+        "value": "Sponsor a Celebration"
+      },
+      {
+        "id": "home.supporter-reviews",
+        "kind": "Text",
+        "value": "Supporter Reviews"
+      },
+      {
+        "id": "home.what-people",
+        "kind": "Heading",
+        "value": "What People "
+      },
+      {
+        "id": "home.say",
+        "kind": "Text",
+        "value": "Say"
+      },
+      {
+        "id": "home.source",
+        "kind": "Text",
+        "value": "Source: "
+      },
+      {
+        "id": "home.from-instagram-field-gallery",
+        "kind": "Text",
+        "value": "From Instagram & Field Gallery"
+      },
+      {
+        "id": "home.follow-our-work-in",
+        "kind": "Heading",
+        "value": "Follow Our Work in "
+      },
+      {
+        "id": "home.action",
+        "kind": "Text",
+        "value": "Action"
+      },
+      {
+        "id": "home.follow-gropto-officials-on-instagram",
+        "kind": "Text",
+        "value": "Follow @gropto.officials on Instagram"
+      },
+      {
+        "id": "home.hero-image",
+        "kind": "Image URL",
+        "value": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        "id": "home.about-image",
+        "kind": "Image URL",
+        "value": "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80"
+      }
+    ]
+  },
+  {
+    "id": "about",
+    "title": "About",
+    "url": "/about",
+    "fields": [
+      {
+        "id": "about.our-identity-purpose",
+        "kind": "Text",
+        "value": "Our Identity & Purpose"
+      },
+      {
+        "id": "about.transforming-lives-through-accountability",
+        "kind": "Heading",
+        "value": "Transforming Lives Through Accountability"
+      },
+      {
+        "id": "about.gropto-foundation-is-an-indian-non",
+        "kind": "Text",
+        "value": "Gropto Foundation is an Indian non-profit organization dedicated to closing the inequality gap through verifiable nutrition, digital education, and primary healthcare."
+      },
+      {
+        "id": "about.the-genesis",
+        "kind": "Text",
+        "value": "The Genesis"
+      },
+      {
+        "id": "about.why-we-started-gropto-foundation",
+        "kind": "Heading",
+        "value": "Why We Started Gropto Foundation"
+      },
+      {
+        "id": "about.too-often-in-the-non-profit",
+        "kind": "Text",
+        "value": "Too often in the non-profit sector, public faith is eroded by vague claims and lack of clear fund tracking. Gropto Foundation was conceived with a revolutionary promise:"
+      },
+      {
+        "id": "about.zero-opacity",
+        "kind": "Text",
+        "value": " zero opacity"
+      },
+      {
+        "id": "about.whether-distributing-10-000-thermal-winter",
+        "kind": "Text",
+        "value": "Whether distributing 10,000 thermal winter kits or serving hot nutritious khichdi meals in urban settlements, our operations are tied to verifiable distribution logs, independent volunteer spot-audits, and live digital reconciliation."
+      },
+      {
+        "id": "about.our-vision",
+        "kind": "Heading",
+        "value": "Our Vision"
+      },
+      {
+        "id": "about.an-india-where-every-child-in",
+        "kind": "Text",
+        "value": "An India where every child in informal settlements enjoys nutritious daily meals, unrestricted access to modern digital education, and immediate medical care during vulnerabilities."
+      },
+      {
+        "id": "about.our-mission",
+        "kind": "Heading",
+        "value": "Our Mission"
+      },
+      {
+        "id": "about.to-run-scalable-tech-backed-community",
+        "kind": "Text",
+        "value": "To run scalable, tech-backed community interventions in partnership with corporate CSR and passionate citizens, delivering verifiable impact with complete transparency of funds."
+      },
+      {
+        "id": "about.our-4-governance-commitments",
+        "kind": "Heading",
+        "value": "Our 4 Governance Commitments"
+      },
+      {
+        "id": "about.the-non-negotiable-principles-that-guide",
+        "kind": "Text",
+        "value": "The non-negotiable principles that guide every trustee, coordinator, and volunteer."
+      },
+      {
+        "id": "about.trust-deed-charter",
+        "kind": "Text",
+        "value": "Trust Deed & Charter"
+      },
+      {
+        "id": "about.gropto-foundation-public-charitable-trust",
+        "kind": "Heading",
+        "value": "Gropto Foundation — Public Charitable Trust"
+      },
+      {
+        "id": "about.non-communal-secular-trust",
+        "kind": "Text",
+        "value": "Non-Communal & Secular Trust"
+      },
+      {
+        "id": "about.registered-office-governance",
+        "kind": "Text",
+        "value": "Registered Office & Governance"
+      },
+      {
+        "id": "about.office-address",
+        "kind": "Text",
+        "value": "Office Address:"
+      },
+      {
+        "id": "about.b-230-trans-yamuna-colony-rambagh",
+        "kind": "Text",
+        "value": " B-230, Trans Yamuna Colony, Rambagh, Agra-282006"
+      },
+      {
+        "id": "about.trustees-deed-of-trust",
+        "kind": "Text",
+        "value": "Trustees (Deed of Trust):"
+      },
+      {
+        "id": "about.mr-arpit-gupta-author-managing-trustee",
+        "kind": "Text",
+        "value": " Mr. Arpit Gupta (Author & Managing Trustee), Mr. Ramnivas Gupta, and Mrs. Radha Gupta."
+      },
+      {
+        "id": "about.established-as-an-irrevocable-public-educational",
+        "kind": "Text",
+        "value": "Established as an irrevocable public educational, cultural, and charitable trust for the benefit of all communities irrespective of caste, creed, or religion, with annual accounts audited by a qualified Chartered Accountant."
+      },
+      {
+        "id": "about.core-objects-under-the-trust-deed",
+        "kind": "Text",
+        "value": "Core Objects Under the Trust Deed"
+      },
+      {
+        "id": "about.healthcare-hospital-services-rural-health-clinics",
+        "kind": "Text",
+        "value": "Healthcare & hospital services, rural health clinics, mobile health units, and traditional therapies (Yoga, Naturopathy, Ayurveda)."
+      },
+      {
+        "id": "about.schools-colleges-industrial-training-centres-teacher",
+        "kind": "Text",
+        "value": "Schools, colleges, industrial training centres, teacher training, libraries, and science & technology education."
+      },
+      {
+        "id": "about.support-for-the-underprivileged-widows-elderly",
+        "kind": "Text",
+        "value": "Support for the underprivileged, widows, elderly, orphans, differently-abled individuals, and employment generation centres."
+      },
+      {
+        "id": "about.animal-welfare-shelters-water-troughs-pinjrapols",
+        "kind": "Text",
+        "value": "Animal welfare, shelters, water troughs (Pinjrapols), human rights awareness, and RTI Act 2005 public assistance."
+      },
+      {
+        "id": "about.feature-image",
+        "kind": "Image URL",
+        "value": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=80"
+      }
+    ]
+  },
+  {
+    "id": "programmes",
+    "title": "Our Work",
+    "url": "/programmes",
+    "fields": [
+      {
+        "id": "programmes.intervention-pillars",
+        "kind": "Text",
+        "value": "Intervention Pillars"
+      },
+      {
+        "id": "programmes.our-programmes-focus-areas",
+        "kind": "Heading",
+        "value": "Our Programmes & Focus Areas"
+      },
+      {
+        "id": "programmes.structured-community-programmes-designed-for-verifiable",
+        "kind": "Text",
+        "value": "Structured community programmes designed for verifiable grassroots outcomes. Explore our core focus areas in nutrition, education, health, and livelihood."
+      },
+      {
+        "id": "programmes.active-chapters",
+        "kind": "Text",
+        "value": "Active Chapters: "
+      },
+      {
+        "id": "programmes.explore-objectives-outcomes",
+        "kind": "Text",
+        "value": "Explore Objectives & Outcomes"
+      }
+    ]
+  },
+  {
+    "id": "programme-detail",
+    "title": "Programme details",
+    "url": null,
+    "fields": [
+      {
+        "id": "programme-detail.back-to-all-programmes",
+        "kind": "Text",
+        "value": "Back to all programmes"
+      },
+      {
+        "id": "programme-detail.strategic-objectives",
+        "kind": "Text",
+        "value": "Strategic Objectives"
+      },
+      {
+        "id": "programme-detail.key-on-ground-activities",
+        "kind": "Text",
+        "value": "Key On-Ground Activities"
+      },
+      {
+        "id": "programme-detail.measurable-outcomes-audited-results",
+        "kind": "Text",
+        "value": "Measurable Outcomes & Audited Results"
+      },
+      {
+        "id": "programme-detail.support",
+        "kind": "Heading",
+        "value": "Support "
+      },
+      {
+        "id": "programme-detail.your-direct-gift-fuels-field-supplies",
+        "kind": "Text",
+        "value": "Your direct gift fuels field supplies, nutrition kitchens, or digital modules for this specific initiative."
+      },
+      {
+        "id": "programme-detail.donate-to-this-programme",
+        "kind": "Text",
+        "value": "Donate to this Programme"
+      },
+      {
+        "id": "programme-detail.active-locations",
+        "kind": "Text",
+        "value": "Active Locations"
+      }
+    ]
+  },
+  {
+    "id": "campaigns",
+    "title": "Campaigns",
+    "url": "/campaigns",
+    "fields": [
+      {
+        "id": "campaigns.live-giving-opportunities",
+        "kind": "Text",
+        "value": "Live Giving Opportunities"
+      },
+      {
+        "id": "campaigns.active-appeals-campaigns",
+        "kind": "Heading",
+        "value": "Active Appeals & Campaigns"
+      },
+      {
+        "id": "campaigns.every-single-rupee-displayed-below-is",
+        "kind": "Text",
+        "value": "Every single rupee displayed below is verified directly from bank and gateway settlement events. Zero simulated or manually typed figures."
+      },
+      {
+        "id": "campaigns.raised",
+        "kind": "Text",
+        "value": " raised"
+      },
+      {
+        "id": "campaigns.goal",
+        "kind": "Text",
+        "value": "Goal: "
+      },
+      {
+        "id": "campaigns.view-story",
+        "kind": "Link or button",
+        "value": "View Story"
+      },
+      {
+        "id": "campaigns.donate",
+        "kind": "Text",
+        "value": "Donate"
+      }
+    ]
+  },
+  {
+    "id": "campaign-detail",
+    "title": "Campaign details",
+    "url": null,
+    "fields": [
+      {
+        "id": "campaign-detail.back-to-all-campaigns",
+        "kind": "Text",
+        "value": "Back to all campaigns"
+      },
+      {
+        "id": "campaign-detail.raised",
+        "kind": "Text",
+        "value": " raised"
+      },
+      {
+        "id": "campaign-detail.target",
+        "kind": "Text",
+        "value": "Target: "
+      },
+      {
+        "id": "campaign-detail.donate-to-this-cause",
+        "kind": "Text",
+        "value": "Donate to this Cause"
+      },
+      {
+        "id": "campaign-detail.about-the-campaign",
+        "kind": "Heading",
+        "value": "About the Campaign"
+      },
+      {
+        "id": "campaign-detail.verifiable-use-of-funds-statement",
+        "kind": "Text",
+        "value": "Verifiable Use-of-Funds Statement"
+      },
+      {
+        "id": "campaign-detail.recent-verified-backers",
+        "kind": "Text",
+        "value": "Recent Verified Backers ("
+      },
+      {
+        "id": "campaign-detail.be-the-first-supporter-for-this",
+        "kind": "Text",
+        "value": "Be the first supporter for this verified campaign."
+      },
+      {
+        "id": "campaign-detail.campaign-progress",
+        "kind": "Text",
+        "value": "Campaign Progress"
+      },
+      {
+        "id": "campaign-detail.pledged-of",
+        "kind": "Text",
+        "value": "pledged of "
+      },
+      {
+        "id": "campaign-detail.goal",
+        "kind": "Text",
+        "value": " goal ("
+      },
+      {
+        "id": "campaign-detail.support-this-campaign",
+        "kind": "Text",
+        "value": "Support This Campaign"
+      },
+      {
+        "id": "campaign-detail.100-verified-server-confirmed-total",
+        "kind": "Text",
+        "value": "100% Verified Server-Confirmed Total"
+      },
+      {
+        "id": "campaign-detail.encrypted-payment-processing",
+        "kind": "Text",
+        "value": "Encrypted Payment Processing"
+      }
+    ]
+  },
+  {
+    "id": "impact",
+    "title": "Impact",
+    "url": "/impact",
+    "fields": [
+      {
+        "id": "impact.evidence-audits",
+        "kind": "Text",
+        "value": "Evidence & Audits"
+      },
+      {
+        "id": "impact.audited-impact-metrics",
+        "kind": "Heading",
+        "value": "Audited Impact Metrics"
+      },
+      {
+        "id": "impact.in-accordance-with-prd-section-14",
+        "kind": "Text",
+        "value": "In accordance with PRD Section 14, every figure below is backed by field registers, sampling logs, and verifier sign-offs for the current reporting period."
+      },
+      {
+        "id": "impact.reporting-period",
+        "kind": "Text",
+        "value": "Reporting Period: "
+      },
+      {
+        "id": "impact.verified",
+        "kind": "Text",
+        "value": "Verified"
+      },
+      {
+        "id": "impact.target",
+        "kind": "Text",
+        "value": "/ Target: "
+      },
+      {
+        "id": "impact.audit-source",
+        "kind": "Text",
+        "value": "Audit Source:"
+      },
+      {
+        "id": "impact.signed-off-by",
+        "kind": "Text",
+        "value": "Signed off by:"
+      },
+      {
+        "id": "impact.last-verified",
+        "kind": "Text",
+        "value": "Last Verified:"
+      }
+    ]
+  },
+  {
+    "id": "team",
+    "title": "Team",
+    "url": "/team",
+    "fields": [
+      {
+        "id": "team.the-people-behind-the-mission",
+        "kind": "Text",
+        "value": "The People Behind the Mission"
+      },
+      {
+        "id": "team.leadership-trustees",
+        "kind": "Heading",
+        "value": "Leadership & Trustees"
+      },
+      {
+        "id": "team.meet-our-board-members-programme-heads",
+        "kind": "Text",
+        "value": "Meet our board members, programme heads, and finance custodians steering Gropto Foundation with unwavering governance and field dedication."
+      }
+    ]
+  },
+  {
+    "id": "volunteer",
+    "title": "Volunteer / Intern",
+    "url": "/volunteer",
+    "fields": [
+      {
+        "id": "volunteer.field-action-fellowship",
+        "kind": "Text",
+        "value": "Field Action & Fellowship"
+      },
+      {
+        "id": "volunteer.be-the-change-on-the-ground",
+        "kind": "Heading",
+        "value": "Be the Change on the Ground"
+      },
+      {
+        "id": "volunteer.join-thousands-of-dedicated-volunteers-across",
+        "kind": "Text",
+        "value": "Join thousands of dedicated volunteers across India. Gain verified service hours, mentorship experience, and an official Gropto Foundation certificate."
+      },
+      {
+        "id": "volunteer.why-volunteer-with-gropto",
+        "kind": "Heading",
+        "value": "Why Volunteer with Gropto?"
+      },
+      {
+        "id": "volunteer.cryptographically-verified-certificates",
+        "kind": "Text",
+        "value": "Cryptographically Verified Certificates"
+      },
+      {
+        "id": "volunteer.tamper-proof-digital-certificates-with-qr",
+        "kind": "Text",
+        "value": "Tamper-proof digital certificates with QR validation and shareable links for LinkedIn."
+      },
+      {
+        "id": "volunteer.flexible-commitment-models",
+        "kind": "Text",
+        "value": "Flexible Commitment Models"
+      },
+      {
+        "id": "volunteer.weekend-coaching-relief-distribution-drives-micro",
+        "kind": "Text",
+        "value": "Weekend coaching, relief distribution drives, micro-volunteering or 3-month summer fellowships."
+      },
+      {
+        "id": "volunteer.grassroots-community-leadership",
+        "kind": "Text",
+        "value": "Grassroots Community Leadership"
+      },
+      {
+        "id": "volunteer.work-side-by-side-with-experienced",
+        "kind": "Text",
+        "value": "Work side-by-side with experienced social workers and make a quantifiable difference."
+      },
+      {
+        "id": "volunteer.featured-volunteer-roles",
+        "kind": "Heading",
+        "value": "Featured Volunteer Roles"
+      },
+      {
+        "id": "volunteer.weekend-remedial-education-mentor",
+        "kind": "Text",
+        "value": "Weekend Remedial Education Mentor"
+      },
+      {
+        "id": "volunteer.delhi-ncr",
+        "kind": "Text",
+        "value": "Delhi NCR"
+      },
+      {
+        "id": "volunteer.teach-primary-math-and-reading-to",
+        "kind": "Text",
+        "value": "Teach primary math and reading to slum learners using smart tablet modules."
+      },
+      {
+        "id": "volunteer.community-kitchen-logistics-lead",
+        "kind": "Text",
+        "value": "Community Kitchen Logistics Lead"
+      },
+      {
+        "id": "volunteer.mumbai",
+        "kind": "Text",
+        "value": "Mumbai"
+      },
+      {
+        "id": "volunteer.supervise-hygienic-packing-and-distribution-of",
+        "kind": "Text",
+        "value": "Supervise hygienic packing and distribution of hot meals for morning shifts."
+      },
+      {
+        "id": "volunteer.application-received",
+        "kind": "Heading",
+        "value": "Application Received!"
+      },
+      {
+        "id": "volunteer.thank-you-for-volunteering-with-gropto",
+        "kind": "Text",
+        "value": "Thank you for volunteering with Gropto Foundation. Your application has been entered into our coordinator pipeline. We will review your profile and schedule a brief virtual orientation."
+      },
+      {
+        "id": "volunteer.submit-another-application",
+        "kind": "Link or button",
+        "value": "Submit another application →"
+      },
+      {
+        "id": "volunteer.volunteer-application-form",
+        "kind": "Heading",
+        "value": "Volunteer Application Form"
+      },
+      {
+        "id": "volunteer.full-name",
+        "kind": "Form label",
+        "value": "Full Name *"
+      },
+      {
+        "id": "volunteer.email-address",
+        "kind": "Form label",
+        "value": "Email Address *"
+      },
+      {
+        "id": "volunteer.phone-number",
+        "kind": "Form label",
+        "value": "Phone Number *"
+      },
+      {
+        "id": "volunteer.preferred-city-location",
+        "kind": "Form label",
+        "value": "Preferred City Location"
+      },
+      {
+        "id": "volunteer.delhi-ncr-2",
+        "kind": "Form label",
+        "value": "Delhi NCR"
+      },
+      {
+        "id": "volunteer.mumbai-2",
+        "kind": "Form label",
+        "value": "Mumbai"
+      },
+      {
+        "id": "volunteer.bengaluru",
+        "kind": "Form label",
+        "value": "Bengaluru"
+      },
+      {
+        "id": "volunteer.lucknow",
+        "kind": "Form label",
+        "value": "Lucknow"
+      },
+      {
+        "id": "volunteer.jaipur",
+        "kind": "Form label",
+        "value": "Jaipur"
+      },
+      {
+        "id": "volunteer.remote-virtual",
+        "kind": "Form label",
+        "value": "Remote / Virtual"
+      },
+      {
+        "id": "volunteer.weekly-availability",
+        "kind": "Form label",
+        "value": "Weekly Availability"
+      },
+      {
+        "id": "volunteer.weekends-4-6-hrs",
+        "kind": "Form label",
+        "value": "Weekends (4-6 hrs)"
+      },
+      {
+        "id": "volunteer.weekdays-evenings",
+        "kind": "Form label",
+        "value": "Weekdays (Evenings)"
+      },
+      {
+        "id": "volunteer.full-time-fellowship-internship",
+        "kind": "Form label",
+        "value": "Full-time Fellowship/Internship"
+      },
+      {
+        "id": "volunteer.flexible-emergency-on-call",
+        "kind": "Form label",
+        "value": "Flexible / Emergency On-Call"
+      },
+      {
+        "id": "volunteer.skills-background",
+        "kind": "Form label",
+        "value": "Skills & Background"
+      },
+      {
+        "id": "volunteer.brief-statement-of-purpose-notes",
+        "kind": "Form label",
+        "value": "Brief Statement of Purpose / Notes"
+      }
+    ]
+  },
+  {
+    "id": "celebrate",
+    "title": "Celebrate with Us",
+    "url": "/celebrate",
+    "fields": [
+      {
+        "id": "celebrate.meaningful-milestones",
+        "kind": "Text",
+        "value": "Meaningful Milestones"
+      },
+      {
+        "id": "celebrate.celebrate-with-us",
+        "kind": "Heading",
+        "value": "Celebrate With Us"
+      },
+      {
+        "id": "celebrate.turn-your-birthdays-wedding-anniversaries-or",
+        "kind": "Text",
+        "value": "Turn your birthdays, wedding anniversaries, or remembrance days into an occasion of joy for hundreds of underprivileged children. You receive photos and video updates from the drive!"
+      },
+      {
+        "id": "celebrate.includes-photo-report",
+        "kind": "Text",
+        "value": "Includes Photo Report"
+      },
+      {
+        "id": "celebrate.celebration-drive-booked",
+        "kind": "Heading",
+        "value": "Celebration Drive Booked!"
+      },
+      {
+        "id": "celebrate.thank-you-for-sharing-your-special",
+        "kind": "Text",
+        "value": "Thank you for sharing your special milestone with Gropto Foundation. Our team will call you to coordinate the distribution slot, banners, and location logistics."
+      },
+      {
+        "id": "celebrate.book-another-occasion",
+        "kind": "Link or button",
+        "value": "Book another occasion →"
+      },
+      {
+        "id": "celebrate.reserve-your-celebration-date",
+        "kind": "Heading",
+        "value": "Reserve Your Celebration Date"
+      },
+      {
+        "id": "celebrate.selected-package",
+        "kind": "Text",
+        "value": "Selected Package: "
+      },
+      {
+        "id": "celebrate.your-full-name",
+        "kind": "Form label",
+        "value": "Your Full Name *"
+      },
+      {
+        "id": "celebrate.email-address",
+        "kind": "Form label",
+        "value": "Email Address *"
+      },
+      {
+        "id": "celebrate.phone-number",
+        "kind": "Form label",
+        "value": "Phone Number *"
+      },
+      {
+        "id": "celebrate.occasion",
+        "kind": "Form label",
+        "value": "Occasion"
+      },
+      {
+        "id": "celebrate.birthday",
+        "kind": "Form label",
+        "value": "Birthday"
+      },
+      {
+        "id": "celebrate.wedding-anniversary",
+        "kind": "Form label",
+        "value": "Wedding Anniversary"
+      },
+      {
+        "id": "celebrate.remembrance-memorial",
+        "kind": "Form label",
+        "value": "Remembrance / Memorial"
+      },
+      {
+        "id": "celebrate.job-career-milestone",
+        "kind": "Form label",
+        "value": "Job / Career Milestone"
+      },
+      {
+        "id": "celebrate.festive-other-occasion",
+        "kind": "Form label",
+        "value": "Festive / Other Occasion"
+      },
+      {
+        "id": "celebrate.preferred-date",
+        "kind": "Form label",
+        "value": "Preferred Date *"
+      },
+      {
+        "id": "celebrate.special-message-distribution-city-preference",
+        "kind": "Form label",
+        "value": "Special Message / Distribution City Preference"
+      },
+      {
+        "id": "celebrate.pkg-1.title",
+        "kind": "Package title",
+        "value": "Sponsor 100 Hot Meals"
+      },
+      {
+        "id": "celebrate.pkg-1.price",
+        "kind": "Price (INR)",
+        "value": "3500"
+      },
+      {
+        "id": "celebrate.pkg-1.description",
+        "kind": "Package description",
+        "value": "Provide 100 freshly prepared, nutritious meals with seasonal fruit for slum children on your special day."
+      },
+      {
+        "id": "celebrate.pkg-2.title",
+        "kind": "Package title",
+        "value": "Sponsor 250 Festive Feasts"
+      },
+      {
+        "id": "celebrate.pkg-2.price",
+        "kind": "Price (INR)",
+        "value": "8500"
+      },
+      {
+        "id": "celebrate.pkg-2.description",
+        "kind": "Package description",
+        "value": "Full celebratory lunch drive for 250 children and destitute elderlies, with personalized distribution banner."
+      },
+      {
+        "id": "celebrate.pkg-3.title",
+        "kind": "Package title",
+        "value": "Education Kits for 50 Students"
+      },
+      {
+        "id": "celebrate.pkg-3.price",
+        "kind": "Price (INR)",
+        "value": "12500"
+      },
+      {
+        "id": "celebrate.pkg-3.description",
+        "kind": "Package description",
+        "value": "Distribute 50 school bags containing notebooks, geometry sets, storybooks, and water bottles in your name."
+      }
+    ]
+  },
+  {
+    "id": "csr",
+    "title": "CSR Partnerships",
+    "url": "/csr",
+    "fields": [
+      {
+        "id": "csr.institutional-impact",
+        "kind": "Text",
+        "value": "Institutional Impact"
+      },
+      {
+        "id": "csr.corporate-social-responsibility-csr",
+        "kind": "Heading",
+        "value": "Corporate Social Responsibility (CSR)"
+      },
+      {
+        "id": "csr.align-your-company-s-esg-goals",
+        "kind": "Text",
+        "value": "Align your company's ESG goals with verifiable grassroots implementation. We provide structured project planning, real-time milestone reporting, and auditable evidence."
+      },
+      {
+        "id": "csr.our-csr-partnership-framework",
+        "kind": "Heading",
+        "value": "Our CSR Partnership Framework"
+      },
+      {
+        "id": "csr.rigorous-baseline-milestone-audits",
+        "kind": "Text",
+        "value": "Rigorous Baseline & Milestone Audits"
+      },
+      {
+        "id": "csr.every-project-begins-with-on-ground",
+        "kind": "Text",
+        "value": "Every project begins with on-ground surveys and tracks quarterly KPI deliverables with timestamped proof."
+      },
+      {
+        "id": "csr.dedicated-institutional-dashboard",
+        "kind": "Text",
+        "value": "Dedicated Institutional Dashboard"
+      },
+      {
+        "id": "csr.corporate-partners-receive-quarterly-progress-decks",
+        "kind": "Text",
+        "value": "Corporate partners receive quarterly progress decks, fund utilization statements, and direct beneficiary case studies."
+      },
+      {
+        "id": "csr.statutory-due-diligence-ready",
+        "kind": "Text",
+        "value": "Statutory Due Diligence Ready"
+      },
+      {
+        "id": "csr.full-compliance-with-schedule-vii-of",
+        "kind": "Text",
+        "value": "Full compliance with Schedule VII of the Companies Act, 2013 and robust financial audit trails."
+      },
+      {
+        "id": "csr.csr-mandate-verticals",
+        "kind": "Text",
+        "value": "CSR Mandate Verticals"
+      },
+      {
+        "id": "csr.co-create-bespoke-programmes-across",
+        "kind": "Heading",
+        "value": "Co-Create Bespoke Programmes Across:"
+      },
+      {
+        "id": "csr.child-malnutrition-alleviation",
+        "kind": "Text",
+        "value": "Child Malnutrition Alleviation"
+      },
+      {
+        "id": "csr.digital-smart-classrooms",
+        "kind": "Text",
+        "value": "Digital Smart Classrooms"
+      },
+      {
+        "id": "csr.mobile-preventive-clinics",
+        "kind": "Text",
+        "value": "Mobile Preventive Clinics"
+      },
+      {
+        "id": "csr.women-skill-livelihood-hubs",
+        "kind": "Text",
+        "value": "Women Skill & Livelihood Hubs"
+      },
+      {
+        "id": "csr.enquiry-successfully-lodged",
+        "kind": "Heading",
+        "value": "Enquiry Successfully Lodged"
+      },
+      {
+        "id": "csr.thank-you-for-your-interest-in",
+        "kind": "Text",
+        "value": "Thank you for your interest in partnering with Gropto Foundation. Our Head of CSR & Institutional Partnerships will connect within 24 hours with project concept notes."
+      },
+      {
+        "id": "csr.submit-another-query",
+        "kind": "Link or button",
+        "value": "Submit another query →"
+      },
+      {
+        "id": "csr.corporate-enquiry-form",
+        "kind": "Heading",
+        "value": "Corporate Enquiry Form"
+      },
+      {
+        "id": "csr.company-foundation-legal-name",
+        "kind": "Form label",
+        "value": "Company / Foundation Legal Name *"
+      },
+      {
+        "id": "csr.contact-person",
+        "kind": "Form label",
+        "value": "Contact Person *"
+      },
+      {
+        "id": "csr.designation",
+        "kind": "Form label",
+        "value": "Designation"
+      },
+      {
+        "id": "csr.official-email",
+        "kind": "Form label",
+        "value": "Official Email *"
+      },
+      {
+        "id": "csr.direct-phone",
+        "kind": "Form label",
+        "value": "Direct Phone *"
+      },
+      {
+        "id": "csr.interest-area",
+        "kind": "Form label",
+        "value": "Interest Area"
+      },
+      {
+        "id": "csr.child-nutrition",
+        "kind": "Form label",
+        "value": "Child Nutrition"
+      },
+      {
+        "id": "csr.smart-classrooms",
+        "kind": "Form label",
+        "value": "Smart Classrooms"
+      },
+      {
+        "id": "csr.mobile-healthcare",
+        "kind": "Form label",
+        "value": "Mobile Healthcare"
+      },
+      {
+        "id": "csr.women-empowerment",
+        "kind": "Form label",
+        "value": "Women Empowerment"
+      },
+      {
+        "id": "csr.emergency-relief",
+        "kind": "Form label",
+        "value": "Emergency Relief"
+      },
+      {
+        "id": "csr.indicative-csr-budget",
+        "kind": "Form label",
+        "value": "Indicative CSR Budget"
+      },
+      {
+        "id": "csr.5-lakhs",
+        "kind": "Form label",
+        "value": "< ₹5 Lakhs"
+      },
+      {
+        "id": "csr.5-lakhs-25-lakhs",
+        "kind": "Form label",
+        "value": "₹5 Lakhs – ₹25 Lakhs"
+      },
+      {
+        "id": "csr.25-lakhs-1-crore",
+        "kind": "Form label",
+        "value": "₹25 Lakhs – ₹1 Crore"
+      },
+      {
+        "id": "csr.1-crore",
+        "kind": "Form label",
+        "value": "> ₹1 Crore"
+      },
+      {
+        "id": "csr.project-scope-requirements",
+        "kind": "Form label",
+        "value": "Project Scope / Requirements"
+      }
+    ]
+  },
+  {
+    "id": "donate",
+    "title": "Donate",
+    "url": "/donate",
+    "fields": [
+      {
+        "id": "donate.direct-social-contribution",
+        "kind": "Text",
+        "value": "Direct Social Contribution"
+      },
+      {
+        "id": "donate.empower-lives-with-every-rupee",
+        "kind": "Heading",
+        "value": "Empower Lives with Every Rupee"
+      },
+      {
+        "id": "donate.payment-unavailable",
+        "kind": "Heading",
+        "value": "Online checkout is currently unavailable"
+      },
+      {
+        "id": "donate.contact-donation",
+        "kind": "Text",
+        "value": "Contact Gropto Foundation for current donation options."
+      },
+      {
+        "id": "donate.contact-team",
+        "kind": "Link or button",
+        "value": "Contact the team"
+        },
+        {
+          "id": "donate.intro",
+          "kind": "Text",
+          "value": "Support community programmes in nutrition, education and healthcare across India."
+        },
+        {
+          "id": "donate.hero-image",
+          "kind": "Image URL",
+          "value": "/donate/community.jpg"
+        },
+        {
+          "id": "donate.make-a-donation",
+          "kind": "Heading",
+          "value": "Make a donation"
+        },
+        {
+          "id": "donate.hosted-checkout",
+          "kind": "Text",
+          "value": "Continue to the payment page to make your donation."
+        },
+        {
+          "id": "donate.bank-transfer",
+          "kind": "Link or button",
+          "value": "View bank transfer details"
+        },
+        {
+          "id": "donate.our-work",
+          "kind": "Link or button",
+          "value": "Explore our work"
+        },
+        {
+          "id": "donate.receipt-help",
+          "kind": "Link or button",
+          "value": "Receipt help"
+      }
+    ]
+  },
+  {
+    "id": "contact",
+    "title": "Contact",
+    "url": "/contact",
+    "fields": [
+      {
+        "id": "contact.direct-communication",
+        "kind": "Text",
+        "value": "Direct Communication"
+      },
+      {
+        "id": "contact.get-in-touch-with-gropto",
+        "kind": "Heading",
+        "value": "Get in Touch with Gropto"
+      },
+      {
+        "id": "contact.have-questions-regarding-our-programmes-donation",
+        "kind": "Text",
+        "value": "Have questions regarding our programmes, donation reconciliation, or CSR audits? Our operations and administrative desks are here to assist."
+      },
+      {
+        "id": "contact.registered-headquarters",
+        "kind": "Heading",
+        "value": "Registered Headquarters"
+      },
+      {
+        "id": "contact.registered-office",
+        "kind": "Text",
+        "value": "Registered Office:"
+      },
+      {
+        "id": "contact.official-helpline",
+        "kind": "Text",
+        "value": "Official Helpline:"
+      },
+      {
+        "id": "contact.mon-sat-9-30-am-to",
+        "kind": "Text",
+        "value": "Mon – Sat, 9:30 AM to 6:30 PM"
+      },
+      {
+        "id": "contact.general-enquiries",
+        "kind": "Text",
+        "value": "General Enquiries:"
+      },
+      {
+        "id": "contact.whatsapp-desk",
+        "kind": "Text",
+        "value": "WhatsApp Desk:"
+      },
+      {
+        "id": "contact.click-to-chat",
+        "kind": "Link or button",
+        "value": " (Click to chat)"
+      },
+      {
+        "id": "contact.grievance-redressal",
+        "kind": "Text",
+        "value": "Grievance Redressal"
+      },
+      {
+        "id": "contact.for-donor-receipt-inquiries-or-data",
+        "kind": "Text",
+        "value": "For donor receipt inquiries or data requests, write directly to"
+      },
+      {
+        "id": "contact.grievance-groptofoundation-org",
+        "kind": "Text",
+        "value": "grievance@groptofoundation.org"
+      },
+      {
+        "id": "contact.every-query-is-formally-tracked-and",
+        "kind": "Text",
+        "value": ". Every query is formally tracked and resolved within 48 business hours."
+      },
+      {
+        "id": "contact.message-dispatched",
+        "kind": "Heading",
+        "value": "Message Dispatched!"
+      },
+      {
+        "id": "contact.thank-you-for-contacting-gropto-foundation",
+        "kind": "Text",
+        "value": "Thank you for contacting Gropto Foundation. Your enquiry has been routed to our secretariat. A representative will contact you shortly."
+      },
+      {
+        "id": "contact.send-another-message",
+        "kind": "Link or button",
+        "value": "Send another message →"
+      },
+      {
+        "id": "contact.send-us-a-direct-message",
+        "kind": "Heading",
+        "value": "Send Us a Direct Message"
+      },
+      {
+        "id": "contact.full-name",
+        "kind": "Form label",
+        "value": "Full Name *"
+      },
+      {
+        "id": "contact.email-address",
+        "kind": "Form label",
+        "value": "Email Address *"
+      },
+      {
+        "id": "contact.phone-number-optional",
+        "kind": "Form label",
+        "value": "Phone Number (Optional)"
+      },
+      {
+        "id": "contact.subject-topic",
+        "kind": "Form label",
+        "value": "Subject / Topic"
+      },
+      {
+        "id": "contact.general-inquiry",
+        "kind": "Form label",
+        "value": "General Inquiry"
+      },
+      {
+        "id": "contact.donation-receipt-query",
+        "kind": "Form label",
+        "value": "Donation & Receipt Query"
+      },
+      {
+        "id": "contact.volunteer-opportunities",
+        "kind": "Form label",
+        "value": "Volunteer Opportunities"
+      },
+      {
+        "id": "contact.csr-collaboration",
+        "kind": "Form label",
+        "value": "CSR Collaboration"
+      },
+      {
+        "id": "contact.media-press",
+        "kind": "Form label",
+        "value": "Media & Press"
+      },
+      {
+        "id": "contact.message",
+        "kind": "Form label",
+        "value": "Message *"
+      }
+    ]
+  },
+  {
+    "id": "locations",
+    "title": "City Chapters",
+    "url": "/locations",
+    "fields": [
+      {
+        "id": "locations.national-footprint",
+        "kind": "Text",
+        "value": "National Footprint"
+      },
+      {
+        "id": "locations.city-chapters-across-india",
+        "kind": "Heading",
+        "value": "City Chapters Across India"
+      },
+      {
+        "id": "locations.find-local-gropto-foundation-chapters-and",
+        "kind": "Text",
+        "value": "Find local Gropto Foundation chapters and ways to get involved."
+      },
+      {
+        "id": "locations.no-city-chapters-are-listed-right",
+        "kind": "Text",
+        "value": "No city chapters are listed right now."
+      },
+      {
+        "id": "locations.contact-us",
+        "kind": "Link or button",
+        "value": "Contact us"
+      },
+      {
+        "id": "locations.to-ask-about-your-area",
+        "kind": "Text",
+        "value": "to ask about your area."
+      },
+      {
+        "id": "locations.chapter-lead",
+        "kind": "Text",
+        "value": "Chapter Lead: "
+      },
+      {
+        "id": "locations.view-chapter-activities",
+        "kind": "Text",
+        "value": "View Chapter Activities"
+      }
+    ]
+  },
+  {
+    "id": "location-detail",
+    "title": "City Chapter details",
+    "url": null,
+    "fields": [
+      {
+        "id": "location-detail.back-to-all-locations",
+        "kind": "Text",
+        "value": "Back to all locations"
+      },
+      {
+        "id": "location-detail.gropto-regional-chapter",
+        "kind": "Text",
+        "value": "Gropto Regional Chapter • "
+      },
+      {
+        "id": "location-detail.chapter",
+        "kind": "Heading",
+        "value": " Chapter"
+      },
+      {
+        "id": "location-detail.our",
+        "kind": "Text",
+        "value": "Our "
+      },
+      {
+        "id": "location-detail.chapter-operates-community-nutrition-distribution-after",
+        "kind": "Text",
+        "value": " chapter operates community nutrition distribution, after-school educational pods, and emergency disaster assistance. All local field operations are coordinated through verified on-ground personnel."
+      },
+      {
+        "id": "location-detail.verified-chapter-contact-details",
+        "kind": "Heading",
+        "value": "Verified Chapter Contact Details"
+      },
+      {
+        "id": "location-detail.lead-officer",
+        "kind": "Text",
+        "value": "Lead Officer: "
+      },
+      {
+        "id": "location-detail.key-on-ground-operations-in",
+        "kind": "Heading",
+        "value": "Key On-Ground Operations in "
+      },
+      {
+        "id": "location-detail.daily-nutrition-kitchen",
+        "kind": "Text",
+        "value": "Daily Nutrition Kitchen"
+      },
+      {
+        "id": "location-detail.serving-warm-khichdi-and-fresh-milk",
+        "kind": "Text",
+        "value": "Serving warm khichdi and fresh milk to 800+ kids every weekday."
+      },
+      {
+        "id": "location-detail.weekend-learning-pods",
+        "kind": "Text",
+        "value": "Weekend Learning Pods"
+      },
+      {
+        "id": "location-detail.active-volunteer-tutoring-clusters-across-local",
+        "kind": "Text",
+        "value": "Active volunteer tutoring clusters across local urban settlements."
+      },
+      {
+        "id": "location-detail.volunteer-in",
+        "kind": "Heading",
+        "value": "Volunteer in "
+      },
+      {
+        "id": "location-detail.join-the-local-action-team-in",
+        "kind": "Text",
+        "value": "Join the local action team in "
+      },
+      {
+        "id": "location-detail.whether-you-can-contribute-3-hours",
+        "kind": "Text",
+        "value": ". Whether you can contribute 3 hours on weekends or assist with logistics, your presence matters."
+      },
+      {
+        "id": "location-detail.apply-for",
+        "kind": "Text",
+        "value": "Apply for "
+      },
+      {
+        "id": "location-detail.chapter-2",
+        "kind": "Text",
+        "value": " Chapter"
+      },
+      {
+        "id": "location-detail.support",
+        "kind": "Heading",
+        "value": "Support "
+      },
+      {
+        "id": "location-detail.missions",
+        "kind": "Heading",
+        "value": " Missions"
+      },
+      {
+        "id": "location-detail.target-your-donations-directly-towards-groceries",
+        "kind": "Text",
+        "value": "Target your donations directly towards groceries, medicine kits, and digital tablets distributed in "
+      },
+      {
+        "id": "location-detail.donate-to-local-chapter",
+        "kind": "Text",
+        "value": "Donate to Local Chapter"
+      }
+    ]
+  },
+  {
+    "id": "verify",
+    "title": "Verify Certificate",
+    "url": "/verify",
+    "fields": [
+      {
+        "id": "verify.public-credential-verification-portal",
+        "kind": "Text",
+        "value": "Public Credential Verification Portal"
+      },
+      {
+        "id": "verify.verify-volunteer-certificate",
+        "kind": "Heading",
+        "value": "Verify Volunteer Certificate"
+      },
+      {
+        "id": "verify.every-gropto-foundation-certificate-is-generated",
+        "kind": "Text",
+        "value": "Every Gropto Foundation certificate is generated with a non-guessable cryptographic token. Enter the certificate token below to verify authenticity and active status."
+      },
+      {
+        "id": "verify.try-sample-token",
+        "kind": "Text",
+        "value": "Try sample token:"
+      },
+      {
+        "id": "verify.grp-crt-8842-9901",
+        "kind": "Link or button",
+        "value": "GRP-CRT-8842-9901"
+      },
+      {
+        "id": "verify.certificate-verification-failed",
+        "kind": "Heading",
+        "value": "Certificate Verification Failed"
+      },
+      {
+        "id": "verify.please-check-the-spelling-of-your",
+        "kind": "Text",
+        "value": "Please check the spelling of your token. Tokens follow the format"
+      },
+      {
+        "id": "verify.grp-crt-xxxx-xxxx",
+        "kind": "Text",
+        "value": "GRP-CRT-XXXX-XXXX"
+      },
+      {
+        "id": "verify.official-valid-certificate",
+        "kind": "Text",
+        "value": "Official & Valid Certificate"
+      },
+      {
+        "id": "verify.revoked-certificate",
+        "kind": "Text",
+        "value": "REVOKED CERTIFICATE"
+      },
+      {
+        "id": "verify.token",
+        "kind": "Text",
+        "value": "Token: "
+      },
+      {
+        "id": "verify.certificate-of-appreciation-service",
+        "kind": "Text",
+        "value": "Certificate of Appreciation & Service"
+      },
+      {
+        "id": "verify.verified-hours",
+        "kind": "Text",
+        "value": "Verified Hours"
+      },
+      {
+        "id": "verify.hours",
+        "kind": "Text",
+        "value": " Hours"
+      },
+      {
+        "id": "verify.issue-date",
+        "kind": "Text",
+        "value": "Issue Date"
+      },
+      {
+        "id": "verify.authorized-signatory",
+        "kind": "Text",
+        "value": "Authorized Signatory"
+      },
+      {
+        "id": "verify.revocation-notice",
+        "kind": "Text",
+        "value": "Revocation Notice:"
+      },
+      {
+        "id": "verify.this-credential-was-revoked-by-gropto",
+        "kind": "Text",
+        "value": " This credential was revoked by Gropto Foundation administration. Reason:"
+      },
+      {
+        "id": "verify.securely-recorded-in-the-gropto-foundation",
+        "kind": "Text",
+        "value": "Securely recorded in the Gropto Foundation Public Registry (PRD Section 10)."
+      }
+    ]
+  },
+  {
+    "id": "certificate",
+    "title": "Certificate results",
+    "url": null,
+    "fields": [
+      {
+        "id": "certificate.back-to-verification-search",
+        "kind": "Text",
+        "value": "Back to Verification Search"
+      },
+      {
+        "id": "certificate.official-valid-certificate",
+        "kind": "Text",
+        "value": "Official & Valid Certificate"
+      },
+      {
+        "id": "certificate.revoked-certificate",
+        "kind": "Text",
+        "value": "REVOKED CERTIFICATE"
+      },
+      {
+        "id": "certificate.token",
+        "kind": "Text",
+        "value": "Token: "
+      },
+      {
+        "id": "certificate.certificate-of-appreciation-service",
+        "kind": "Text",
+        "value": "Certificate of Appreciation & Service"
+      },
+      {
+        "id": "certificate.verified-hours",
+        "kind": "Text",
+        "value": "Verified Hours"
+      },
+      {
+        "id": "certificate.hours",
+        "kind": "Text",
+        "value": " Hours"
+      },
+      {
+        "id": "certificate.issue-date",
+        "kind": "Text",
+        "value": "Issue Date"
+      },
+      {
+        "id": "certificate.authorized-signatory",
+        "kind": "Text",
+        "value": "Authorized Signatory"
+      },
+      {
+        "id": "certificate.revocation-notice",
+        "kind": "Text",
+        "value": "Revocation Notice:"
+      },
+      {
+        "id": "certificate.this-credential-was-revoked-by-gropto",
+        "kind": "Text",
+        "value": " This credential was revoked by Gropto Foundation administration. Reason:"
+      },
+      {
+        "id": "certificate.verified-through-gropto-foundation-cryptographic-registry",
+        "kind": "Text",
+        "value": "Verified through Gropto Foundation Cryptographic Registry."
+      }
+    ]
+  },
+  {
+    "id": "privacy",
+    "title": "Privacy Policy",
+    "url": "/legal/privacy",
+    "fields": [
+      {
+        "id": "privacy.statutory-disclosure",
+        "kind": "Text",
+        "value": "Statutory Disclosure"
+      },
+      {
+        "id": "privacy.privacy-policy",
+        "kind": "Heading",
+        "value": "Privacy Policy"
+      },
+      {
+        "id": "privacy.last-updated-4-november-2026",
+        "kind": "Text",
+        "value": "Last updated: 4 November 2026"
+      },
+      {
+        "id": "privacy.gropto-foundation-is-committed-to-protecting",
+        "kind": "Text",
+        "value": "Gropto Foundation is committed to protecting your privacy in full compliance with applicable Indian data protection regulations (including the Digital Personal Data Protection Act). This policy explains how we collect, store, and process donor, volunteer, and partner information."
+      },
+      {
+        "id": "privacy.1-data-we-collect",
+        "kind": "Heading",
+        "value": "1. Data We Collect"
+      },
+      {
+        "id": "privacy.we-only-collect-data-strictly-necessary",
+        "kind": "Text",
+        "value": "We only collect data strictly necessary to fulfill donation acknowledgements, volunteer coordination, or CSR partnership communications. This includes name, email, phone number, and address. PAN details are collected solely where required for tax certification receipts."
+      },
+      {
+        "id": "privacy.2-payment-card-security",
+        "kind": "Heading",
+        "value": "2. Payment & Card Security"
+      },
+      {
+        "id": "privacy.in-strict-adherence-to-prd-section",
+        "kind": "Text",
+        "value": "In strict adherence to PRD Section 19, Gropto Foundation never stores payment card numbers, CVVs, or UPI PINs on its servers. All payment transactions are executed through PCI-DSS certified gateway providers via server-to-server encrypted protocols."
+      },
+      {
+        "id": "privacy.3-beneficiary-data-privacy",
+        "kind": "Heading",
+        "value": "3. Beneficiary Data Privacy"
+      },
+      {
+        "id": "privacy.we-uphold-strict-dignity-standards-for",
+        "kind": "Text",
+        "value": "We uphold strict dignity standards for all community beneficiaries. Photographs or testimonials of minors are never collected or displayed without verified, recorded parental/guardian consent."
+      },
+      {
+        "id": "privacy.4-contact-for-grievances",
+        "kind": "Heading",
+        "value": "4. Contact for Grievances"
+      },
+      {
+        "id": "privacy.for-any-data-access-rectification-or",
+        "kind": "Text",
+        "value": "For any data access, rectification, or deletion requests, please contact our Data Protection Officer at: "
+      },
+      {
+        "id": "privacy.grievance-groptofoundation-org",
+        "kind": "Text",
+        "value": "grievance@groptofoundation.org"
+      }
+    ]
+  },
+  {
+    "id": "terms",
+    "title": "Terms & Conditions",
+    "url": "/legal/terms",
+    "fields": [
+      {
+        "id": "terms.statutory-disclosure",
+        "kind": "Text",
+        "value": "Statutory Disclosure"
+      },
+      {
+        "id": "terms.terms-conditions",
+        "kind": "Heading",
+        "value": "Terms & Conditions"
+      },
+      {
+        "id": "terms.effective-date-4-november-2026",
+        "kind": "Text",
+        "value": "Effective Date: 4 November 2026"
+      },
+      {
+        "id": "terms.welcome-to-groptofoundation-org-by-accessing",
+        "kind": "Text",
+        "value": "Welcome to groptofoundation.org. By accessing or using this website, you agree to comply with and be bound by the following terms of use."
+      },
+      {
+        "id": "terms.1-use-of-website-content",
+        "kind": "Heading",
+        "value": "1. Use of Website Content"
+      },
+      {
+        "id": "terms.all-text-graphics-logos-and-digital",
+        "kind": "Text",
+        "value": "All text, graphics, logos, and digital assets on this site are the property of Gropto Foundation. No content, data, or photographs may be scraped or republished without prior written consent."
+      },
+      {
+        "id": "terms.2-voluntary-donations",
+        "kind": "Heading",
+        "value": "2. Voluntary Donations"
+      },
+      {
+        "id": "terms.all-financial-contributions-made-to-gropto",
+        "kind": "Text",
+        "value": "All financial contributions made to Gropto Foundation are voluntary gifts aimed at charitable relief, education, and healthcare objectives. Donors declare that funds contributed originate from lawful sources."
+      },
+      {
+        "id": "terms.3-certificate-verification-integrity",
+        "kind": "Heading",
+        "value": "3. Certificate Verification Integrity"
+      },
+      {
+        "id": "terms.gropto-foundation-volunteer-certificates-are-validated",
+        "kind": "Text",
+        "value": "Gropto Foundation volunteer certificates are validated exclusively through our official token verification registry (/verify). Unauthorized generation, alteration, or falsification of certificate credentials is strictly prohibited."
+      }
+    ]
+  },
+  {
+    "id": "refund",
+    "title": "Refund Policy",
+    "url": "/legal/refund",
+    "fields": [
+      {
+        "id": "refund.statutory-disclosure",
+        "kind": "Text",
+        "value": "Statutory Disclosure"
+      },
+      {
+        "id": "refund.donation-refund-policy",
+        "kind": "Heading",
+        "value": "Donation & Refund Policy"
+      },
+      {
+        "id": "refund.effective-date-4-november-2026",
+        "kind": "Text",
+        "value": "Effective Date: 4 November 2026"
+      },
+      {
+        "id": "refund.gropto-foundation-is-dedicated-to-responsible",
+        "kind": "Text",
+        "value": "Gropto Foundation is dedicated to responsible and transparent financial administration. We recognize that technical errors or accidental duplicate donations can occasionally occur."
+      },
+      {
+        "id": "refund.1-refund-eligibility",
+        "kind": "Heading",
+        "value": "1. Refund Eligibility"
+      },
+      {
+        "id": "refund.refund-requests-are-entertained-under-the",
+        "kind": "Text",
+        "value": "Refund requests are entertained under the following circumstances:"
+      },
+      {
+        "id": "refund.technical-glitch-resulting-in-a-duplicate",
+        "kind": "Text",
+        "value": "Technical glitch resulting in a duplicate debit for a single intended donation."
+      },
+      {
+        "id": "refund.incorrect-donation-amount-entered-erroneously-by",
+        "kind": "Text",
+        "value": "Incorrect donation amount entered erroneously by the supporter."
+      },
+      {
+        "id": "refund.unauthorized-transaction-reported-within-7-business",
+        "kind": "Text",
+        "value": "Unauthorized transaction reported within 7 business days of debit."
+      },
+      {
+        "id": "refund.2-processing-time-maker-checker-verification",
+        "kind": "Heading",
+        "value": "2. Processing Time & Maker/Checker Verification"
+      },
+      {
+        "id": "refund.in-accordance-with-prd-section-9",
+        "kind": "Text",
+        "value": "In accordance with PRD Section 9, all refund requests undergo formal maker/checker review by our Fundraising & Finance Manager. Approved refunds are initiated through the originating payment gateway back to the source bank account within 7 to 10 working days."
+      },
+      {
+        "id": "refund.3-how-to-request-a-refund",
+        "kind": "Heading",
+        "value": "3. How to Request a Refund"
+      },
+      {
+        "id": "refund.please-email",
+        "kind": "Text",
+        "value": "Please email "
+      },
+      {
+        "id": "refund.finance-groptofoundation-org",
+        "kind": "Text",
+        "value": "finance@groptofoundation.org"
+      },
+      {
+        "id": "refund.with-your-transaction-reference-number-e",
+        "kind": "Text",
+        "value": " with your transaction reference number (e.g., GRP-DON-XXXX), date, amount, and reason for the refund request."
+      }
+    ]
+  },
+  {
+    "id": "header",
+    "title": "Header and navigation",
+    "url": null,
+    "fields": [
+      {
+        "id": "header.home",
+        "kind": "Link or button",
+        "value": "Home"
+      },
+      {
+        "id": "header.about",
+        "kind": "Link or button",
+        "value": "About"
+      },
+      {
+        "id": "header.our-work",
+        "kind": "Link or button",
+        "value": "Our Work"
+      },
+      {
+        "id": "header.campaigns",
+        "kind": "Link or button",
+        "value": "Campaigns"
+      },
+      {
+        "id": "header.impact",
+        "kind": "Link or button",
+        "value": "Impact"
+      },
+      {
+        "id": "header.get-involved",
+        "kind": "Text",
+        "value": "Get Involved"
+      },
+      {
+        "id": "header.volunteer-intern",
+        "kind": "Text",
+        "value": "Volunteer / Intern"
+      },
+      {
+        "id": "header.join-field-team",
+        "kind": "Text",
+        "value": "Join field team"
+      },
+      {
+        "id": "header.celebrate-with-us",
+        "kind": "Text",
+        "value": "Celebrate with Us"
+      },
+      {
+        "id": "header.sponsor-milestone-meals",
+        "kind": "Text",
+        "value": "Sponsor milestone meals"
+      },
+      {
+        "id": "header.csr-partnerships",
+        "kind": "Text",
+        "value": "CSR Partnerships"
+      },
+      {
+        "id": "header.corporate-social-impact",
+        "kind": "Text",
+        "value": "Corporate social impact"
+      },
+      {
+        "id": "header.verify-certificate",
+        "kind": "Link or button",
+        "value": "Verify Certificate"
+      },
+      {
+        "id": "header.contact",
+        "kind": "Link or button",
+        "value": "Contact"
+      },
+      {
+        "id": "header.staff-portal",
+        "kind": "Text",
+        "value": "Staff Portal"
+      },
+      {
+        "id": "header.donate-now",
+        "kind": "Text",
+        "value": "Donate Now"
+      },
+      {
+        "id": "header.home-2",
+        "kind": "Link or button",
+        "value": "Home"
+      },
+      {
+        "id": "header.about-2",
+        "kind": "Link or button",
+        "value": "About"
+      },
+      {
+        "id": "header.our-work-programmes",
+        "kind": "Link or button",
+        "value": "Our Work & Programmes"
+      },
+      {
+        "id": "header.live-campaigns",
+        "kind": "Link or button",
+        "value": "Live Campaigns"
+      },
+      {
+        "id": "header.impact-evidence",
+        "kind": "Link or button",
+        "value": "Impact & Evidence"
+      },
+      {
+        "id": "header.volunteer-intern-2",
+        "kind": "Link or button",
+        "value": "Volunteer / Intern"
+      },
+      {
+        "id": "header.celebrate-with-us-2",
+        "kind": "Link or button",
+        "value": "Celebrate with Us"
+      },
+      {
+        "id": "header.csr-initiatives",
+        "kind": "Link or button",
+        "value": "CSR Initiatives"
+      },
+      {
+        "id": "header.verify-certificate-2",
+        "kind": "Link or button",
+        "value": "Verify Certificate"
+      },
+      {
+        "id": "header.contact-2",
+        "kind": "Link or button",
+        "value": "Contact"
+      },
+      {
+        "id": "header.language",
+        "kind": "Text",
+        "value": "Language / भाषा"
+      },
+      {
+        "id": "header.staff-portal-login",
+        "kind": "Link or button",
+        "value": "Staff Portal Login →"
+      },
+      {
+        "id": "header.donate-now-2",
+        "kind": "Text",
+        "value": "Donate Now"
+      },
+      {
+        "id": "header.logo",
+        "kind": "Image URL",
+        "value": "/logo.png"
+      }
+    ]
+  },
+  {
+    "id": "footer",
+    "title": "Footer",
+    "url": null,
+    "fields": [
+      {
+        "id": "footer.headquartered-in-agra-and-serving-communities",
+        "kind": "Text",
+        "value": "Headquartered in Agra and serving communities across India as an irrevocable public educational, cultural, and charitable trust."
+      },
+      {
+        "id": "footer.registered-public-charitable-trust",
+        "kind": "Text",
+        "value": "Registered Public Charitable Trust"
+      },
+      {
+        "id": "footer.explore",
+        "kind": "Heading",
+        "value": "Explore"
+      },
+      {
+        "id": "footer.about-our-vision",
+        "kind": "Link or button",
+        "value": "About Our Vision"
+      },
+      {
+        "id": "footer.our-focus-programmes",
+        "kind": "Link or button",
+        "value": "Our Focus Programmes"
+      },
+      {
+        "id": "footer.live-campaigns",
+        "kind": "Link or button",
+        "value": "Live Campaigns"
+      },
+      {
+        "id": "footer.audited-impact",
+        "kind": "Link or button",
+        "value": "Audited Impact"
+      },
+      {
+        "id": "footer.changemakers-team",
+        "kind": "Link or button",
+        "value": "Changemakers Team"
+      },
+      {
+        "id": "footer.verify-certificate",
+        "kind": "Link or button",
+        "value": "Verify Certificate"
+      },
+      {
+        "id": "footer.get-involved",
+        "kind": "Heading",
+        "value": "Get Involved"
+      },
+      {
+        "id": "footer.make-a-donation",
+        "kind": "Link or button",
+        "value": "Make a Donation"
+      },
+      {
+        "id": "footer.volunteer-internship",
+        "kind": "Link or button",
+        "value": "Volunteer & Internship"
+      },
+      {
+        "id": "footer.celebrate-with-us-sponsor-meals",
+        "kind": "Link or button",
+        "value": "Celebrate With Us (Sponsor Meals)"
+      },
+      {
+        "id": "footer.csr-partnerships",
+        "kind": "Link or button",
+        "value": "CSR Partnerships"
+      },
+      {
+        "id": "footer.city-chapters",
+        "kind": "Link or button",
+        "value": "City Chapters"
+      },
+      {
+        "id": "footer.grievance-redressal",
+        "kind": "Link or button",
+        "value": "Grievance Redressal"
+      },
+      {
+        "id": "footer.headquarters",
+        "kind": "Heading",
+        "value": "Headquarters"
+      },
+      {
+        "id": "footer.whatsapp",
+        "kind": "Link or button",
+        "value": " (WhatsApp)"
+      },
+      {
+        "id": "footer.gropto-foundation-all-rights-reserved-v2",
+        "kind": "Text",
+        "value": " Gropto Foundation. All Rights Reserved. (v2.0)"
+      },
+      {
+        "id": "footer.privacy-policy",
+        "kind": "Link or button",
+        "value": "Privacy Policy"
+      },
+      {
+        "id": "footer.terms-conditions",
+        "kind": "Link or button",
+        "value": "Terms & Conditions"
+      },
+      {
+        "id": "footer.donation-refund-policy",
+        "kind": "Link or button",
+        "value": "Donation & Refund Policy"
+      },
+      {
+        "id": "footer.staff-portal",
+        "kind": "Link or button",
+        "value": "Staff Portal"
+      },
+      {
+        "id": "footer.top",
+        "kind": "Text",
+        "value": "Top"
+      },
+      {
+        "id": "footer.logo",
+        "kind": "Image URL",
+        "value": "/logo.png"
+      }
+    ]
+  },
+  {
+    "id": "floating",
+    "title": "Floating controls",
+    "url": null,
+    "fields": [
+      {
+        "id": "floating.direct-impact",
+        "kind": "Text",
+        "value": "Direct Impact"
+      },
+      {
+        "id": "floating.public-charitable-trust",
+        "kind": "Text",
+        "value": "Public Charitable Trust"
+      },
+      {
+        "id": "floating.donate-now",
+        "kind": "Text",
+        "value": "Donate Now"
+      }
+    ]
+  },
+  {
+    "id": "trust-strip",
+    "title": "Top announcement strip",
+    "url": null,
+    "fields": [
+      {
+        "id": "trust-strip.item-1",
+        "kind": "Banner text",
+        "value": "Irrevocable Public Charitable Trust"
+      },
+      {
+        "id": "trust-strip.item-2",
+        "kind": "Banner text",
+        "value": "Registered Office: Agra, Uttar Pradesh"
+      },
+      {
+        "id": "trust-strip.item-3",
+        "kind": "Banner text",
+        "value": "Non-Communal & Secular Organisation"
+      },
+      {
+        "id": "trust-strip.item-4",
+        "kind": "Banner text",
+        "value": "Annual Chartered Accountant Audit (1 Apr – 31 Mar)"
+      },
+      {
+        "id": "trust-strip.item-5",
+        "kind": "Banner text",
+        "value": "Healthcare, Education, Welfare & Animal Care"
+      },
+      {
+        "id": "trust-strip.item-6",
+        "kind": "Banner text",
+        "value": "Radical Fund Transparency"
+      },
+      {
+        "id": "trust-strip.item-7",
+        "kind": "Banner text",
+        "value": "Verified Field Execution"
+      }
+    ]
+  },
+  {
+    "id": "seo",
+    "title": "Search & social metadata",
+    "url": null,
+    "fields": [
+      {
+        "id": "seo.title",
+        "kind": "Page title",
+        "value": "Gropto Foundation — Transforming Lives with Radical Transparency"
+      },
+      {
+        "id": "seo.description",
+        "kind": "Meta description",
+        "value": "Official digital platform for Gropto Foundation. Empowering underprivileged communities across India through nutrition, education, and mobile healthcare intervention."
+      },
+      {
+        "id": "seo.social-title",
+        "kind": "Social title",
+        "value": "Gropto Foundation — Radical Transparency in Social Impact"
+      },
+      {
+        "id": "seo.social-description",
+        "kind": "Social description",
+        "value": "Join us in creating tangible, audited change across India. Verified donations, real-time campaign progress, and community empowerment."
+      }
+    ]
+  }
+]

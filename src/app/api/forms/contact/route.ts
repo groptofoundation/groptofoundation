@@ -1,10 +1,12 @@
+import { readPublicForm } from "@/lib/public-form";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { logAudit } from "@/lib/audit";
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
+    const body = await readPublicForm(req, ["name", "email", "phone", "subject", "message"]);
+    if (!body) return NextResponse.json({ error: "Please enter valid form details." }, { status: 400 });
     const { name, email, phone, subject, message } = body;
 
     if (!name || !email || !message) {
@@ -14,14 +16,12 @@ export async function POST(req: Request) {
       );
     }
 
-    // 1. Find or create Contact in CRM
-    let contact = await prisma.contact.findUnique({
-      where: { email: email.toLowerCase().trim() },
-    });
-
-    if (!contact) {
-      contact = await prisma.contact.create({
-        data: {
+    await prisma.$transaction(async (tx) => {
+      // 1. Find or create Contact in CRM
+      const contact = await tx.contact.upsert({
+        where: { email: email.toLowerCase() },
+        update: {},
+        create: {
           name: name.trim(),
           email: email.toLowerCase().trim(),
           phone: phone?.trim() || null,
@@ -29,28 +29,29 @@ export async function POST(req: Request) {
           notes: `Contact form inquiry: ${subject || "General inquiry"}`,
         },
       });
-    }
 
-    // 2. Create CRM Lead in Pipeline (PRD Section 13)
-    await prisma.crmLead.create({
-      data: {
-        contactId: contact.id,
-        title: `Enquiry: ${subject || "General Inquiry"} - ${name}`,
-        source: "CONTACT_PAGE",
-        stage: "NEW",
-        priority: "MEDIUM",
-        notes: `Subject: ${subject}. Message: ${message}`,
-      },
-    });
+      // 2. Create CRM Lead in Pipeline (PRD Section 13)
+      const lead = await tx.crmLead.create({
+        data: {
+          contactId: contact.id,
+          title: `Enquiry: ${subject || "General Inquiry"} - ${name}`,
+          source: "CONTACT_PAGE",
+          stage: "NEW",
+          priority: "MEDIUM",
+          notes: `Subject: ${subject}. Message: ${message}`,
+        },
+      });
 
-    // 3. Log CRM activity
-    await prisma.crmActivity.create({
-      data: {
-        contactId: contact.id,
-        type: "EMAIL",
-        description: `Contact form message received: "${message}"`,
-        performedBy: "Contact Form",
-      },
+      // 3. Log CRM activity
+      await tx.crmActivity.create({
+        data: {
+          contactId: contact.id,
+          leadId: lead.id,
+          type: "EMAIL",
+          description: `Contact form message received: "${message}"`,
+          performedBy: "Contact Form",
+        },
+      });
     });
 
     // 4. Audit Log

@@ -1,5 +1,6 @@
 "use client";
 
+import { ContentImage, ContentText } from "@/components/WebsiteContent";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -65,13 +66,14 @@ export default function Footer() {
   const footerSocials = socialLinks.filter((s) => s.isActive && s.showInFooter);
 
   return (
-    <footer className="bg-[#0D1B2A] text-slate-300 pt-16 pb-12 border-t border-[#0D1B2A]/40">
+    <footer className="bg-[#0D1B2A] text-slate-300 pt-16 pb-12 border-t border-[#0D1B2A]/40 lg:pb-4">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800/80">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-10 border-b border-slate-800/80 pb-12 md:gap-x-10 lg:grid-cols-5 lg:pb-4">
           {/* Brand Column */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="col-span-2 space-y-4 md:col-span-1 lg:col-span-2">
             <Link href="/" className="flex items-center group">
-              <img
+              <ContentImage
+                field="footer.logo"
                 src="/logo.png"
                 alt="Gropto Foundation"
                 className="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]"
@@ -79,8 +81,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">
-              Headquartered in Agra and serving communities across India as an irrevocable
-              public educational, cultural, and charitable trust.
+              <ContentText field="footer.headquartered-in-agra-and-serving-communities" fallback={"Headquartered in Agra and serving communities across India as an irrevocable public educational, cultural, and charitable trust."} />
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-2.5">
@@ -102,7 +103,7 @@ export default function Footer() {
             <div className="pt-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 text-[11px] font-mono text-emerald-400 border border-slate-800 font-semibold">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                Registered Public Charitable Trust
+                <ContentText field="footer.registered-public-charitable-trust" fallback={"Registered Public Charitable Trust"} />
               </span>
             </div>
           </div>
@@ -110,37 +111,37 @@ export default function Footer() {
           {/* Explore Links */}
           <div className="space-y-3">
             <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-white">
-              Explore
+              <ContentText field="footer.explore" fallback={"Explore"} />
             </h4>
             <ul className="space-y-2 text-xs font-medium text-slate-400">
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
-                  About Our Vision
+                  <ContentText field="footer.about-our-vision" fallback={"About Our Vision"} />
                 </Link>
               </li>
               <li>
                 <Link href="/programmes" className="hover:text-white transition-colors">
-                  Our Focus Programmes
+                  <ContentText field="footer.our-focus-programmes" fallback={"Our Focus Programmes"} />
                 </Link>
               </li>
               <li>
                 <Link href="/campaigns" className="hover:text-white transition-colors">
-                  Live Campaigns
+                  <ContentText field="footer.live-campaigns" fallback={"Live Campaigns"} />
                 </Link>
               </li>
               <li>
                 <Link href="/impact" className="hover:text-white transition-colors">
-                  Audited Impact
+                  <ContentText field="footer.audited-impact" fallback={"Audited Impact"} />
                 </Link>
               </li>
               <li>
                 <Link href="/team" className="hover:text-white transition-colors">
-                  Changemakers Team
+                  <ContentText field="footer.changemakers-team" fallback={"Changemakers Team"} />
                 </Link>
               </li>
               <li>
                 <Link href="/verify" className="text-[#EB5425] hover:text-[#ff7a1a] transition-colors font-bold">
-                  Verify Certificate
+                  <ContentText field="footer.verify-certificate" fallback={"Verify Certificate"} />
                 </Link>
               </li>
             </ul>
@@ -149,46 +150,46 @@ export default function Footer() {
           {/* Get Involved */}
           <div className="space-y-3">
             <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-white">
-              Get Involved
+              <ContentText field="footer.get-involved" fallback={"Get Involved"} />
             </h4>
             <ul className="space-y-2 text-xs font-medium text-slate-400">
               <li>
                 <Link href="/donate" className="text-[#EB5425] hover:text-[#ff7a1a] transition-colors font-bold">
-                  Make a Donation
+                  <ContentText field="footer.make-a-donation" fallback={"Make a Donation"} />
                 </Link>
               </li>
               <li>
                 <Link href="/volunteer" className="hover:text-white transition-colors">
-                  Volunteer & Internship
+                  <ContentText field="footer.volunteer-internship" fallback={"Volunteer & Internship"} />
                 </Link>
               </li>
               <li>
                 <Link href="/celebrate" className="hover:text-white transition-colors">
-                  Celebrate With Us (Sponsor Meals)
+                  <ContentText field="footer.celebrate-with-us-sponsor-meals" fallback={"Celebrate With Us (Sponsor Meals)"} />
                 </Link>
               </li>
               <li>
                 <Link href="/csr" className="hover:text-white transition-colors">
-                  CSR Partnerships
+                  <ContentText field="footer.csr-partnerships" fallback={"CSR Partnerships"} />
                 </Link>
               </li>
               <li>
                 <Link href="/locations" className="hover:text-white transition-colors">
-                  City Chapters
+                  <ContentText field="footer.city-chapters" fallback={"City Chapters"} />
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-white transition-colors">
-                  Grievance Redressal
+                  <ContentText field="footer.grievance-redressal" fallback={"Grievance Redressal"} />
                 </Link>
               </li>
             </ul>
           </div>
 
           {/* Headquarters Info */}
-          <div className="space-y-3">
+          <div className="col-span-2 space-y-3 md:col-span-1">
             <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-white">
-              Headquarters
+              <ContentText field="footer.headquarters" fallback={"Headquarters"} />
             </h4>
             <div className="space-y-2.5 text-xs text-slate-400">
               <div className="flex items-start gap-2.5">
@@ -203,7 +204,7 @@ export default function Footer() {
                   rel="noreferrer"
                   className="hover:text-white"
                 >
-                  {contactInfo.phone} (WhatsApp)
+                  {contactInfo.phone}<ContentText field="footer.whatsapp" fallback={" (WhatsApp)"} />
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
@@ -217,15 +218,12 @@ export default function Footer() {
             {donationInfo.placements.showInFooter && (
               <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] space-y-1">
                 <div className="font-bold text-white">{donationInfo.headline}</div>
-                {donationInfo.upiId && (
-                  <div className="text-slate-300 font-mono">UPI: {donationInfo.upiId}</div>
-                )}
                 {donationInfo.accountNumber && (
                   <div className="text-slate-400">
                     A/C: {donationInfo.accountNumber} ({donationInfo.ifscCode})
                   </div>
                 )}
-                {donationInfo.instructions && !donationInfo.upiId && (
+                {donationInfo.instructions && (
                   <div className="text-slate-400 line-clamp-2">{donationInfo.instructions}</div>
                 )}
               </div>
@@ -244,26 +242,26 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 lg:pt-3">
           <div>
-            © {new Date().getFullYear()} Gropto Foundation. All Rights Reserved. (v2.0)
+            © {new Date().getFullYear()}<ContentText field="footer.gropto-foundation-all-rights-reserved-v2" fallback={" Gropto Foundation. All Rights Reserved. (v2.0)"} />
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-slate-400 font-medium">
             <Link href="/legal/privacy" className="hover:text-white transition-colors">
-              Privacy Policy
+              <ContentText field="footer.privacy-policy" fallback={"Privacy Policy"} />
             </Link>
             <span>•</span>
             <Link href="/legal/terms" className="hover:text-white transition-colors">
-              Terms & Conditions
+              <ContentText field="footer.terms-conditions" fallback={"Terms & Conditions"} />
             </Link>
             <span>•</span>
             <Link href="/legal/refund" className="hover:text-white transition-colors">
-              Donation & Refund Policy
+              <ContentText field="footer.donation-refund-policy" fallback={"Donation & Refund Policy"} />
             </Link>
             <span>•</span>
             <Link href="/admin/login" className="text-amber-400 hover:text-amber-300 font-bold">
-              Staff Portal
+              <ContentText field="footer.staff-portal" fallback={"Staff Portal"} />
             </Link>
           </div>
 
@@ -272,7 +270,7 @@ export default function Footer() {
             className="flex items-center gap-1 text-slate-400 hover:text-white transition-colors text-xs font-bold"
             aria-label="Back to top"
           >
-            <span>Top</span>
+            <span><ContentText field="footer.top" fallback={"Top"} /></span>
             <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>

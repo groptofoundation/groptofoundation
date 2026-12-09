@@ -10,6 +10,7 @@ export default async function AdminAuditPage() {
   if (!user) redirect("/admin/login");
 
   const logs = await prisma.auditLog.findMany({
+    include: { user: { select: { name: true } } },
     orderBy: { createdAt: "desc" },
     take: 50,
   });
@@ -54,7 +55,7 @@ export default async function AdminAuditPage() {
                   </td>
 
                   <td className="py-3.5 px-5 font-bold text-gray-900">
-                    {l.userName}
+                    {l.user?.name ?? l.userName}
                   </td>
 
                   <td className="py-3.5 px-5">

@@ -1,5 +1,6 @@
 "use client";
 
+import { ContentText } from "@/components/WebsiteContent";
 import { useState, useEffect } from "react";
 import PublicLayout from "@/components/PublicLayout";
 import DonationInfoCard from "@/components/DonationInfoCard";
@@ -83,14 +84,13 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs uppercase font-extrabold tracking-widest text-brand-600">
-              Direct Communication
+              <ContentText field="contact.direct-communication" fallback={"Direct Communication"} />
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 mt-2">
-              Get in Touch with Gropto
+              <ContentText field="contact.get-in-touch-with-gropto" fallback={"Get in Touch with Gropto"} />
             </h1>
             <p className="mt-3 text-base text-gray-600">
-              Have questions regarding our programmes, donation reconciliation, or CSR audits?
-              Our operations and administrative desks are here to assist.
+              <ContentText field="contact.have-questions-regarding-our-programmes-donation" fallback={"Have questions regarding our programmes, donation reconciliation, or CSR audits? Our operations and administrative desks are here to assist."} />
             </p>
           </div>
 
@@ -99,14 +99,14 @@ export default function ContactPage() {
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm space-y-6">
                 <h3 className="text-xl font-extrabold text-gray-900">
-                  Registered Headquarters
+                  <ContentText field="contact.registered-headquarters" fallback={"Registered Headquarters"} />
                 </h3>
 
                 <div className="space-y-4 text-sm text-gray-600">
                   <div className="flex items-start gap-3.5">
                     <MapPin className="w-5 h-5 text-brand-500 mt-0.5 shrink-0" />
                     <div>
-                      <div className="font-bold text-gray-900">Registered Office:</div>
+                      <div className="font-bold text-gray-900"><ContentText field="contact.registered-office" fallback={"Registered Office:"} /></div>
                       <div className="mt-0.5 leading-relaxed">
                         {contactInfo.officeAddress}
                       </div>
@@ -116,18 +116,18 @@ export default function ContactPage() {
                   <div className="flex items-start gap-3.5">
                     <Phone className="w-5 h-5 text-brand-500 mt-0.5 shrink-0" />
                     <div>
-                      <div className="font-bold text-gray-900">Official Helpline:</div>
+                      <div className="font-bold text-gray-900"><ContentText field="contact.official-helpline" fallback={"Official Helpline:"} /></div>
                       <a href={`tel:${contactInfo.phone.replace(/\s+/g, "")}`} className="text-brand-600 hover:underline">
                         {contactInfo.phone}
                       </a>
-                      <div className="text-xs text-gray-400 mt-0.5">Mon – Sat, 9:30 AM to 6:30 PM</div>
+                      <div className="text-xs text-gray-400 mt-0.5"><ContentText field="contact.mon-sat-9-30-am-to" fallback={"Mon – Sat, 9:30 AM to 6:30 PM"} /></div>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3.5">
                     <Mail className="w-5 h-5 text-brand-500 mt-0.5 shrink-0" />
                     <div>
-                      <div className="font-bold text-gray-900">General Enquiries:</div>
+                      <div className="font-bold text-gray-900"><ContentText field="contact.general-enquiries" fallback={"General Enquiries:"} /></div>
                       <a href={`mailto:${contactInfo.email}`} className="text-brand-600 hover:underline">
                         {contactInfo.email}
                       </a>
@@ -137,14 +137,14 @@ export default function ContactPage() {
                   <div className="flex items-start gap-3.5">
                     <MessageCircle className="w-5 h-5 text-[#25D366] mt-0.5 shrink-0" />
                     <div>
-                      <div className="font-bold text-gray-900">WhatsApp Desk:</div>
+                      <div className="font-bold text-gray-900"><ContentText field="contact.whatsapp-desk" fallback={"WhatsApp Desk:"} /></div>
                       <a
                         href={contactInfo.whatsappUrl}
                         target="_blank"
                         rel="noreferrer"
                         className="text-[#25D366] hover:underline font-semibold"
                       >
-                        {contactInfo.phone} (Click to chat)
+                        {contactInfo.phone}<ContentText field="contact.click-to-chat" fallback={" (Click to chat)"} />
                       </a>
                     </div>
                   </div>
@@ -188,12 +188,12 @@ export default function ContactPage() {
               <div className="p-6 rounded-3xl bg-slate-900 text-white shadow-xl space-y-2">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-400">
                   <ShieldCheck className="w-4 h-4" />
-                  <span>Grievance Redressal</span>
+                  <span><ContentText field="contact.grievance-redressal" fallback={"Grievance Redressal"} /></span>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  For donor receipt inquiries or data requests, write directly to{" "}
-                  <code className="text-brand-300 font-mono">grievance@groptofoundation.org</code>.
-                  Every query is formally tracked and resolved within 48 business hours.
+                  <ContentText field="contact.for-donor-receipt-inquiries-or-data" fallback={"For donor receipt inquiries or data requests, write directly to"} />{" "}
+                  <code className="text-brand-300 font-mono"><ContentText field="contact.grievance-groptofoundation-org" fallback={"grievance@groptofoundation.org"} /></code>
+                  <ContentText field="contact.every-query-is-formally-tracked-and" fallback={". Every query is formally tracked and resolved within 48 business hours."} />
                 </p>
               </div>
             </div>
@@ -207,24 +207,23 @@ export default function ContactPage() {
                       <CheckCircle2 className="w-10 h-10" />
                     </div>
                     <h2 className="text-2xl font-extrabold text-gray-900">
-                      Message Dispatched!
+                      <ContentText field="contact.message-dispatched" fallback={"Message Dispatched!"} />
                     </h2>
                     <p className="text-sm text-gray-600 max-w-sm mx-auto">
-                      Thank you for contacting Gropto Foundation. Your enquiry has been routed
-                      to our secretariat. A representative will contact you shortly.
+                      <ContentText field="contact.thank-you-for-contacting-gropto-foundation" fallback={"Thank you for contacting Gropto Foundation. Your enquiry has been routed to our secretariat. A representative will contact you shortly."} />
                     </p>
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
                       className="mt-4 text-xs font-bold text-brand-600 hover:underline"
                     >
-                      Send another message →
+                      <ContentText field="contact.send-another-message" fallback={"Send another message →"} />
                     </button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <h3 className="text-xl font-extrabold text-gray-900 mb-2">
-                      Send Us a Direct Message
+                      <ContentText field="contact.send-us-a-direct-message" fallback={"Send Us a Direct Message"} />
                     </h3>
 
                     {errorMsg && (
@@ -236,7 +235,7 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold text-gray-700 mb-1">
-                          Full Name *
+                          <ContentText field="contact.full-name" fallback={"Full Name *"} />
                         </label>
                         <input
                           type="text"
@@ -250,7 +249,7 @@ export default function ContactPage() {
 
                       <div>
                         <label className="block text-xs font-bold text-gray-700 mb-1">
-                          Email Address *
+                          <ContentText field="contact.email-address" fallback={"Email Address *"} />
                         </label>
                         <input
                           type="email"
@@ -266,7 +265,7 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold text-gray-700 mb-1">
-                          Phone Number (Optional)
+                          <ContentText field="contact.phone-number-optional" fallback={"Phone Number (Optional)"} />
                         </label>
                         <input
                           type="tel"
@@ -279,25 +278,25 @@ export default function ContactPage() {
 
                       <div>
                         <label className="block text-xs font-bold text-gray-700 mb-1">
-                          Subject / Topic
+                          <ContentText field="contact.subject-topic" fallback={"Subject / Topic"} />
                         </label>
                         <select
                           value={formData.subject}
                           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                           className="w-full rounded-xl border-gray-300 py-2.5 px-3.5 text-sm focus:border-brand-500 focus:ring-brand-500 bg-gray-50/50"
                         >
-                          <option value="General Inquiry">General Inquiry</option>
-                          <option value="Donation Receipt Assistance">Donation & Receipt Query</option>
-                          <option value="Volunteer Programs">Volunteer Opportunities</option>
-                          <option value="Corporate CSR">CSR Collaboration</option>
-                          <option value="Media & Press">Media & Press</option>
+                          <option value="General Inquiry"><ContentText field="contact.general-inquiry" fallback={"General Inquiry"} /></option>
+                          <option value="Donation Receipt Assistance"><ContentText field="contact.donation-receipt-query" fallback={"Donation & Receipt Query"} /></option>
+                          <option value="Volunteer Programs"><ContentText field="contact.volunteer-opportunities" fallback={"Volunteer Opportunities"} /></option>
+                          <option value="Corporate CSR"><ContentText field="contact.csr-collaboration" fallback={"CSR Collaboration"} /></option>
+                          <option value="Media & Press"><ContentText field="contact.media-press" fallback={"Media & Press"} /></option>
                         </select>
                       </div>
                     </div>
 
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1">
-                        Message *
+                        <ContentText field="contact.message" fallback={"Message *"} />
                       </label>
                       <textarea
                         rows={4}

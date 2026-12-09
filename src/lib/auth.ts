@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import { prisma } from "./prisma";
 
-const JWT_SECRET = process.env.JWT_SECRET || "gropto_foundation_super_secret_jwt_key_2026";
+const JWT_SECRET = process.env.JWT_SECRET;
 export const TOKEN_COOKIE_NAME = "gropto_admin_token";
 
 export interface SessionPayload {
@@ -24,10 +24,12 @@ export function verifyPassword(password: string, hash: string): boolean {
 }
 
 export function signToken(payload: SessionPayload): string {
+  if (!JWT_SECRET) throw new Error("JWT_SECRET is required for staff sign-in.");
   return jwt.sign(payload, JWT_SECRET, { expiresIn: "7d" });
 }
 
 export function verifyToken(token: string): SessionPayload | null {
+  if (!JWT_SECRET) return null;
   try {
     return jwt.verify(token, JWT_SECRET) as SessionPayload;
   } catch {
@@ -61,7 +63,7 @@ export async function getCurrentUser(): Promise<SessionPayload | null> {
       permissions: JSON.parse(dbUser.role.permissions || "[]"),
     };
   } catch {
-    return payload;
+    return null;
   }
 }
 

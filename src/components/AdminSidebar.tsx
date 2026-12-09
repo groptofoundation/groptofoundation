@@ -46,6 +46,12 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
       allowed: true,
     },
     {
+      title: "Website Content",
+      href: "/admin/website-content",
+      icon: FileText,
+      allowed: canAccess(["CONTENT_MANAGER", "OPERATIONS_ADMIN"]),
+    },
+    {
       title: "Website CMS",
       href: "/admin/cms",
       icon: FileText,

@@ -156,6 +156,11 @@ export default function AdminCmsPage() {
   };
 
   useEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get("tab");
+    if (tab === "programmes" || tab === "locations" || tab === "testimonials" ||
+        tab === "announcement" || tab === "social" || tab === "media" || tab === "donation") {
+      setActiveTab(tab);
+    }
     loadCmsData();
   }, []);
 
@@ -1357,17 +1362,6 @@ export default function AdminCmsPage() {
               </div>
 
               <div>
-                <label className="block text-gray-700 font-bold mb-1">UPI ID (Optional)</label>
-                <input
-                  type="text"
-                  value={donationInfo.upiId}
-                  onChange={(e) => setDonationInfo({ ...donationInfo, upiId: e.target.value })}
-                  placeholder="e.g. groptofoundation@upi"
-                  className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-gray-900 font-mono"
-                />
-              </div>
-
-              <div>
                 <label className="block text-gray-700 font-bold mb-1">Account Holder Name</label>
                 <input
                   type="text"
@@ -1444,16 +1438,18 @@ export default function AdminCmsPage() {
               </div>
 
               <div>
-                <label className="block text-gray-700 font-bold mb-1">Payment Link URL</label>
+                <label htmlFor="donation-payment-link" className="block text-gray-700 font-bold mb-1">Hosted Payment Link</label>
                 <input
+                  id="donation-payment-link"
                   type="text"
                   value={donationInfo.paymentLinkUrl}
                   onChange={(e) =>
                     setDonationInfo({ ...donationInfo, paymentLinkUrl: e.target.value })
                   }
-                  placeholder="/donate or https://..."
+                  placeholder="Paste your Razorpay payment link"
                   className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-gray-900 font-mono"
                 />
+                <p className="mt-1.5 text-xs text-gray-500">An HTTPS link enables the payment button on the Donate page.</p>
               </div>
             </div>
 

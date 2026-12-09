@@ -1,3 +1,5 @@
+import { verifiedDonationFilter } from "@/lib/verified-donations";
+import { ContentText } from "@/components/WebsiteContent";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import PublicLayout from "@/components/PublicLayout";
@@ -11,7 +13,7 @@ export default async function CampaignsIndexPage() {
     where: { status: "ACTIVE" },
     include: {
       donations: {
-        where: { status: "SUCCESSFUL" },
+        where: verifiedDonationFilter,
         select: { amount: true },
       },
     },
@@ -34,14 +36,13 @@ export default async function CampaignsIndexPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs uppercase font-extrabold tracking-widest text-brand-600">
-              Live Giving Opportunities
+              <ContentText field="campaigns.live-giving-opportunities" fallback={"Live Giving Opportunities"} />
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 mt-2">
-              Active Appeals & Campaigns
+              <ContentText field="campaigns.active-appeals-campaigns" fallback={"Active Appeals & Campaigns"} />
             </h1>
             <p className="mt-3 text-base text-gray-600">
-              Every single rupee displayed below is verified directly from bank and gateway
-              settlement events. Zero simulated or manually typed figures.
+              <ContentText field="campaigns.every-single-rupee-displayed-below-is" fallback={"Every single rupee displayed below is verified directly from bank and gateway settlement events. Zero simulated or manually typed figures."} />
             </p>
           </div>
 
@@ -76,7 +77,7 @@ export default async function CampaignsIndexPage() {
                       <div className="flex justify-between items-center text-xs font-bold">
                         <span className="text-brand-600">
                           {formatCurrency(camp.verifiedRaised)}
-                          <span className="font-normal text-gray-500"> raised</span>
+                          <span className="font-normal text-gray-500"><ContentText field="campaigns.raised" fallback={" raised"} /></span>
                         </span>
                         <span className="text-gray-900">{camp.progress}%</span>
                       </div>
@@ -87,7 +88,7 @@ export default async function CampaignsIndexPage() {
                         ></div>
                       </div>
                       <div className="text-[11px] text-gray-500 text-right">
-                        Goal: {formatCurrency(camp.goalAmount)}
+                        <ContentText field="campaigns.goal" fallback={"Goal: "} />{formatCurrency(camp.goalAmount)}
                       </div>
                     </div>
                   </div>
@@ -98,14 +99,14 @@ export default async function CampaignsIndexPage() {
                     href={`/campaigns/${camp.slug}`}
                     className="flex-1 text-center py-3 rounded-xl border border-gray-200 hover:border-gray-300 text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors"
                   >
-                    View Story
+                    <ContentText field="campaigns.view-story" fallback={"View Story"} />
                   </Link>
                   <Link
                     href={`/donate?campaign=${camp.slug}`}
                     className="flex-1 text-center py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs shadow-md shadow-brand-500/20 transition-all flex items-center justify-center gap-1.5"
                   >
                     <Heart className="w-3.5 h-3.5 fill-white" />
-                    <span>Donate</span>
+                    <span><ContentText field="campaigns.donate" fallback={"Donate"} /></span>
                   </Link>
                 </div>
               </div>

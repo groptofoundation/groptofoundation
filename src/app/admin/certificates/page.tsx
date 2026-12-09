@@ -126,7 +126,7 @@ export default function AdminCertificatesPage() {
                   <tr key={c.id} className="hover:bg-orange-50/20">
                     <td className="py-3.5 px-5 font-mono text-[#EB5425] font-bold">
                       <Link
-                        href={`/verify/${c.token}`}
+                        href={`/verify/${encodeURIComponent(c.token)}${c.status === "ISSUED" ? "/print?details=staff" : ""}`}
                         target="_blank"
                         className="hover:underline flex items-center gap-1"
                       >

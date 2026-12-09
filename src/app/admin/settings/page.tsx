@@ -66,28 +66,25 @@ export default async function AdminSettingsPage() {
           </div>
 
           <p className="text-xs text-gray-500 leading-relaxed">
-            Razorpay / Cashfree hosted checkout integration. In Sandbox mode, mock transactions
-            are signed and verified server-to-server.
+            Built-in checkout is currently unavailable. Manage approved payment links and transfer details in Website CMS.
           </p>
 
           <div className="space-y-3">
             <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between">
               <div>
-                <div className="font-bold text-xs text-gray-900">Active Provider</div>
-                <div className="text-[11px] text-gray-400">Provider-hosted checkout</div>
+                <div className="font-bold text-xs text-gray-900">Saved Provider</div>
               </div>
               <span className="font-bold text-xs text-[#EB5425] uppercase">
-                {settingsMap["gateway_provider"] || "Razorpay"}
+                {settingsMap["gateway_provider"] || "Unconfigured"}
               </span>
             </div>
 
             <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between">
               <div>
-                <div className="font-bold text-xs text-gray-900">Gateway Mode</div>
-                <div className="text-[11px] text-gray-400">Webhook signature testing</div>
+                <div className="font-bold text-xs text-gray-900">Saved Gateway Mode</div>
               </div>
               <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase border border-emerald-200">
-                {settingsMap["gateway_mode"] || "SANDBOX"}
+                {settingsMap["gateway_mode"] || "Unconfigured"}
               </span>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import { ContentText } from "@/components/WebsiteContent";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
@@ -21,7 +22,7 @@ export default async function ProgrammeDetailPage({
   params: { slug: string };
 }) {
   const programme = await prisma.programme.findUnique({
-    where: { slug: params.slug },
+    where: { slug: params.slug, status: "PUBLISHED" },
     include: {
       campaigns: {
         where: { status: "ACTIVE" },
@@ -46,7 +47,7 @@ export default async function ProgrammeDetailPage({
               className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-brand-600"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back to all programmes</span>
+              <span><ContentText field="programme-detail.back-to-all-programmes" fallback={"Back to all programmes"} /></span>
             </Link>
           </div>
 
@@ -86,7 +87,7 @@ export default async function ProgrammeDetailPage({
                       <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-200/80 space-y-2">
                         <div className="flex items-center gap-2 font-bold text-sm text-amber-900">
                           <Target className="w-4 h-4 text-amber-600" />
-                          <span>Strategic Objectives</span>
+                          <span><ContentText field="programme-detail.strategic-objectives" fallback={"Strategic Objectives"} /></span>
                         </div>
                         <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
                           {programme.objectives}
@@ -98,7 +99,7 @@ export default async function ProgrammeDetailPage({
                       <div className="p-5 rounded-2xl bg-blue-50/60 border border-blue-200/80 space-y-2">
                         <div className="flex items-center gap-2 font-bold text-sm text-blue-900">
                           <Activity className="w-4 h-4 text-blue-600" />
-                          <span>Key On-Ground Activities</span>
+                          <span><ContentText field="programme-detail.key-on-ground-activities" fallback={"Key On-Ground Activities"} /></span>
                         </div>
                         <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
                           {programme.activities}
@@ -110,7 +111,7 @@ export default async function ProgrammeDetailPage({
                       <div className="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 space-y-2">
                         <div className="flex items-center gap-2 font-bold text-sm text-emerald-900">
                           <Award className="w-4 h-4 text-emerald-600" />
-                          <span>Measurable Outcomes & Audited Results</span>
+                          <span><ContentText field="programme-detail.measurable-outcomes-audited-results" fallback={"Measurable Outcomes & Audited Results"} /></span>
                         </div>
                         <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
                           {programme.outcomes}
@@ -129,18 +130,17 @@ export default async function ProgrammeDetailPage({
                   <Heart className="w-5 h-5 text-white" />
                 </div>
                 <h3 className="text-2xl font-extrabold">
-                  Support {programme.category}
+                  <ContentText field="programme-detail.support" fallback={"Support "} />{programme.category}
                 </h3>
                 <p className="text-xs sm:text-sm text-brand-50 leading-relaxed">
-                  Your direct gift fuels field supplies, nutrition kitchens, or digital modules
-                  for this specific initiative.
+                  <ContentText field="programme-detail.your-direct-gift-fuels-field-supplies" fallback={"Your direct gift fuels field supplies, nutrition kitchens, or digital modules for this specific initiative."} />
                 </p>
                 <Link
                   href="/donate"
                   className="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-50 text-brand-600 font-bold text-sm py-3.5 rounded-xl shadow-md transition-all"
                 >
                   <Heart className="w-4 h-4 fill-brand-600" />
-                  <span>Donate to this Programme</span>
+                  <span><ContentText field="programme-detail.donate-to-this-programme" fallback={"Donate to this Programme"} /></span>
                 </Link>
               </div>
 
@@ -149,7 +149,7 @@ export default async function ProgrammeDetailPage({
                 <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm space-y-2">
                   <div className="flex items-center gap-2 font-bold text-sm text-gray-900">
                     <MapPin className="w-4 h-4 text-brand-500" />
-                    <span>Active Locations</span>
+                    <span><ContentText field="programme-detail.active-locations" fallback={"Active Locations"} /></span>
                   </div>
                   <p className="text-xs text-gray-600">{programme.location}</p>
                 </div>

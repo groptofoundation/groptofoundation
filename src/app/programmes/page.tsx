@@ -1,3 +1,4 @@
+import { ContentText } from "@/components/WebsiteContent";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import PublicLayout from "@/components/PublicLayout";
@@ -42,14 +43,13 @@ export default async function ProgrammesIndexPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs uppercase font-extrabold tracking-widest text-brand-600">
-              Intervention Pillars
+              <ContentText field="programmes.intervention-pillars" fallback={"Intervention Pillars"} />
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 mt-2">
-              Our Programmes & Focus Areas
+              <ContentText field="programmes.our-programmes-focus-areas" fallback={"Our Programmes & Focus Areas"} />
             </h1>
             <p className="mt-3 text-base text-gray-600">
-              Structured community programmes designed for verifiable grassroots outcomes.
-              Explore our core focus areas in nutrition, education, health, and livelihood.
+              <ContentText field="programmes.structured-community-programmes-designed-for-verifiable" fallback={"Structured community programmes designed for verifiable grassroots outcomes. Explore our core focus areas in nutrition, education, health, and livelihood."} />
             </p>
           </div>
 
@@ -86,7 +86,7 @@ export default async function ProgrammesIndexPage() {
 
                       {prog.location && (
                         <div className="mt-4 text-xs font-semibold text-gray-500">
-                          Active Chapters: {prog.location}
+                          <ContentText field="programmes.active-chapters" fallback={"Active Chapters: "} />{prog.location}
                         </div>
                       )}
                     </div>
@@ -97,7 +97,7 @@ export default async function ProgrammesIndexPage() {
                       href={`/programmes/${prog.slug}`}
                       className="w-full inline-flex items-center justify-center gap-1.5 bg-gray-50 hover:bg-brand-50 text-brand-600 hover:text-brand-700 font-bold text-xs py-3 rounded-xl border border-gray-200 transition-colors"
                     >
-                      <span>Explore Objectives & Outcomes</span>
+                      <span><ContentText field="programmes.explore-objectives-outcomes" fallback={"Explore Objectives & Outcomes"} /></span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>

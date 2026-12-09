@@ -1,8 +1,10 @@
+import { verifiedDonationFilter } from "@/lib/verified-donations";
+import { ContentImage, ContentText } from "@/components/WebsiteContent";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import PublicLayout from "@/components/PublicLayout";
 import DonationInfoCard from "@/components/DonationInfoCard";
-import { getSiteConfig } from "@/lib/site-config";
+import { DEFAULT_INSTAGRAM_URL, getSiteConfig } from "@/lib/site-config";
 import { formatCurrency } from "@/lib/utils";
 import {
   Heart,
@@ -40,7 +42,7 @@ export default async function HomePage() {
   );
   const instagramLink =
     siteConfig.socialLinks.find((s) => s.platform === "instagram" && s.isActive)?.url ||
-    "https://www.instagram.com/gropto.officials?fqnt=MW41YTZ6bzVqdnV2bA==";
+    DEFAULT_INSTAGRAM_URL;
 
   // 1. Fetch Impact Indicators
   const impactCounters = await prisma.impactIndicator.findMany({
@@ -61,7 +63,7 @@ export default async function HomePage() {
     where: { status: "ACTIVE" },
     include: {
       donations: {
-        where: { status: "SUCCESSFUL" },
+        where: verifiedDonationFilter,
         select: { amount: true },
       },
     },
@@ -80,7 +82,8 @@ export default async function HomePage() {
 
   // 4. Fetch Institutional Partners
   const partners = await prisma.partnerOrganisation.findMany({
-    where: { permissionOnFile: true },
+    where: { permissionOnFile: true, isFeatured: true },
+    orderBy: { name: "asc" },
     take: 8,
   });
 
@@ -109,19 +112,17 @@ export default async function HomePage() {
             {/* Left Column: Eyebrow, H1, Description, Dual CTAs, Trust Badges */}
             <div className="lg:col-span-7 space-y-6">
               <div className="eyebrow">
-                Verified Social Mission
+                <ContentText field="home.verified-social-mission" fallback={"Verified Social Mission"} />
               </div>
 
               <h1 className="font-display text-[44px] sm:text-[60px] lg:text-[72px] font-extrabold text-[#0D1B2A] leading-[1.0] tracking-[-0.045em]">
-                Transforming lives<br />
-                with <em className="text-[#EB5425] not-italic italic">radical</em><br />
-                transparency.
+                <ContentText field="home.transforming-lives" fallback={"Transforming lives"} /><br />
+                <ContentText field="home.with" fallback={"with "} /><em className="text-[#EB5425] not-italic italic"><ContentText field="home.radical" fallback={"radical"} /></em><br />
+                <ContentText field="home.transparency" fallback={"transparency."} />
               </h1>
 
               <p className="text-base sm:text-[17px] text-[#667085] leading-[1.72] max-w-[530px]">
-                Headquartered in Agra (B-230, Trans Yamuna Colony, Rambagh), Gropto Foundation
-                is an irrevocable public educational, cultural, and charitable trust empowering
-                communities through healthcare, education, social welfare, animal care, and public awareness.
+                <ContentText field="home.headquartered-in-agra-b-230-trans" fallback={"Headquartered in Agra (B-230, Trans Yamuna Colony, Rambagh), Gropto Foundation is an irrevocable public educational, cultural, and charitable trust empowering communities through healthcare, education, social welfare, animal care, and public awareness."} />
               </p>
 
               {/* Dual Action Buttons */}
@@ -131,7 +132,7 @@ export default async function HomePage() {
                   className="premium-btn primary"
                 >
                   <Heart className="w-4 h-4 fill-white" />
-                  <span>Donate Now</span>
+                  <span><ContentText field="home.donate-now" fallback={"Donate Now"} /></span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
@@ -140,7 +141,7 @@ export default async function HomePage() {
                   className="premium-btn secondary"
                 >
                   <Users className="w-4 h-4 text-[#EB5425]" />
-                  <span>Join as Volunteer</span>
+                  <span><ContentText field="home.join-as-volunteer" fallback={"Join as Volunteer"} /></span>
                 </Link>
               </div>
 
@@ -148,15 +149,15 @@ export default async function HomePage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-4 max-w-[560px]">
                 <div className="trust-badge">
                   <i>✓</i>
-                  <span>Direct Field Execution</span>
+                  <span><ContentText field="home.direct-field-execution" fallback={"Direct Field Execution"} /></span>
                 </div>
                 <div className="trust-badge">
                   <i>✓</i>
-                  <span>Audited Evidence</span>
+                  <span><ContentText field="home.audited-evidence" fallback={"Audited Evidence"} /></span>
                 </div>
                 <div className="trust-badge">
                   <i>✓</i>
-                  <span>Verifiable E-Receipts</span>
+                  <span><ContentText field="home.verifiable-e-receipts" fallback={"Verifiable E-Receipts"} /></span>
                 </div>
               </div>
             </div>
@@ -166,7 +167,8 @@ export default async function HomePage() {
               <div className="relative mx-auto max-w-[480px]">
                 {/* Main Hero Photo */}
                 <div className="relative rounded-[32px] overflow-hidden shadow-[0_24px_50px_rgba(13,27,42,0.16)] border-4 border-white aspect-[4/3] sm:aspect-square">
-                  <img
+                  <ContentImage
+                    field="home.hero-image"
                     src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=80"
                     alt="Gropto Foundation Nutrition Drive"
                     className="w-full h-full object-cover"
@@ -174,10 +176,10 @@ export default async function HomePage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                   <div className="absolute bottom-5 left-5 right-5 text-white">
                     <span className="font-mono text-[10px] uppercase font-bold tracking-widest text-[#FF7A1A] block">
-                      Field Intervention
+                      <ContentText field="home.field-intervention" fallback={"Field Intervention"} />
                     </span>
                     <p className="font-display text-lg font-bold">
-                      Daily nutritious meal distribution in informal urban settlements
+                      <ContentText field="home.daily-nutritious-meal-distribution-in-informal" fallback={"Daily nutritious meal distribution in informal urban settlements"} />
                     </p>
                   </div>
                 </div>
@@ -185,13 +187,13 @@ export default async function HomePage() {
                 {/* Floating Stat Chip A (Top Left) */}
                 <div className="floating-stat -top-5 -left-4 sm:-left-8">
                   <b>100%</b>
-                  <small>Server-Verified Progress</small>
+                  <small><ContentText field="home.server-verified-progress" fallback={"Server-Verified Progress"} /></small>
                 </div>
 
                 {/* Floating Stat Chip B (Bottom Right) */}
                 <div className="floating-stat -bottom-5 -right-4 sm:-right-8">
-                  <b>3.8 Lakh+</b>
-                  <small>Nutri-Meals Delivered</small>
+                  <b><ContentText field="home.3-8-lakh" fallback={"3.8 Lakh+"} /></b>
+                  <small><ContentText field="home.nutri-meals-delivered" fallback={"Nutri-Meals Delivered"} /></small>
                 </div>
               </div>
             </div>
@@ -227,14 +229,15 @@ export default async function HomePage() {
             {/* Visual with Main Photo + Overlapping Inset */}
             <div className="lg:col-span-6 relative">
               <div className="relative rounded-[28px] overflow-hidden shadow-xl aspect-[4/3] border-4 border-[#F5EFE6]">
-                <img
+                <ContentImage
+                  field="home.about-image"
                   src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80"
                   alt="Gropto Foundation community action"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-bold text-[#0D1B2A] shadow-md">
-                  <span className="text-[#EB5425] font-mono uppercase mr-1">Audited</span>
-                  <span>Rising with Communities</span>
+                  <span className="text-[#EB5425] font-mono uppercase mr-1"><ContentText field="home.audited" fallback={"Audited"} /></span>
+                  <span><ContentText field="home.rising-with-communities" fallback={"Rising with Communities"} /></span>
                 </div>
               </div>
             </div>
@@ -242,35 +245,31 @@ export default async function HomePage() {
             {/* Copy Side */}
             <div className="lg:col-span-6 space-y-5">
               <div className="eyebrow">
-                About the Foundation
+                <ContentText field="home.about-the-foundation" fallback={"About the Foundation"} />
               </div>
               <h2 className="section-title">
-                Small actions. <em className="text-[#EB5425]">Lasting change.</em>
+                <ContentText field="home.small-actions" fallback={"Small actions. "} /><em className="text-[#EB5425]"><ContentText field="home.lasting-change" fallback={"Lasting change."} /></em>
               </h2>
               <p className="text-base sm:text-[17px] text-[#667085] leading-[1.72]">
-                Gropto Foundation was established with a singular conviction: philanthropic work
-                must be defensible, transparent, and direct. We partner with grassroots leaders,
-                schools, healthcare workers, and corporate entities to eradicate childhood hunger,
-                bring first-generation learners into smart classrooms, and provide immediate relief
-                during climatic disasters.
+                <ContentText field="home.gropto-foundation-was-established-with-a" fallback={"Gropto Foundation was established with a singular conviction: philanthropic work must be defensible, transparent, and direct. We partner with grassroots leaders, schools, healthcare workers, and corporate entities to eradicate childhood hunger, bring first-generation learners into smart classrooms, and provide immediate relief during climatic disasters."} />
               </p>
 
               <div className="grid grid-cols-2 gap-3 pt-2 text-xs font-bold text-[#0D1B2A]">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#EB5425]"></span>
-                  <span>100% Public Fund Tracking</span>
+                  <span><ContentText field="home.100-public-fund-tracking" fallback={"100% Public Fund Tracking"} /></span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#EB5425]"></span>
-                  <span>Consented Beneficiary Dignity</span>
+                  <span><ContentText field="home.consented-beneficiary-dignity" fallback={"Consented Beneficiary Dignity"} /></span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#EB5425]"></span>
-                  <span>Multi-City Zonal Chapters</span>
+                  <span><ContentText field="home.multi-city-zonal-chapters" fallback={"Multi-City Zonal Chapters"} /></span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#EB5425]"></span>
-                  <span>Non-Sequential QR Certificates</span>
+                  <span><ContentText field="home.non-sequential-qr-certificates" fallback={"Non-Sequential QR Certificates"} /></span>
                 </div>
               </div>
 
@@ -279,7 +278,7 @@ export default async function HomePage() {
                   href="/about"
                   className="premium-btn secondary"
                 >
-                  <span>Discover Our Story</span>
+                  <span><ContentText field="home.discover-our-story" fallback={"Discover Our Story"} /></span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -296,13 +295,13 @@ export default async function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
               <div className="eyebrow">
-                Our Impact Programmes
+                <ContentText field="home.our-impact-programmes" fallback={"Our Impact Programmes"} />
               </div>
               <h2 className="section-title">
-                Our Work on the <em className="text-[#EB5425]">Ground</em>
+                <ContentText field="home.our-work-on-the" fallback={"Our Work on the "} /><em className="text-[#EB5425]"><ContentText field="home.ground" fallback={"Ground"} /></em>
               </h2>
               <p className="text-sm sm:text-base text-[#667085] mt-2 max-w-xl">
-                Impact created through action, compassion and meaningful community participation.
+                <ContentText field="home.impact-created-through-action-compassion-and" fallback={"Impact created through action, compassion and meaningful community participation."} />
               </p>
             </div>
 
@@ -310,7 +309,7 @@ export default async function HomePage() {
               href="/programmes"
               className="mt-4 md:mt-0 text-xs font-bold font-mono uppercase tracking-wider text-[#EB5425] hover:text-[#d94214] flex items-center gap-1.5"
             >
-              <span>View All Focus Areas</span>
+              <span><ContentText field="home.view-all-focus-areas" fallback={"View All Focus Areas"} /></span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -349,7 +348,7 @@ export default async function HomePage() {
                       href={`/programmes/${prog.slug}`}
                       className="inline-flex items-center gap-1 text-xs font-bold text-[#EB5425] hover:underline"
                     >
-                      <span>Explore</span>
+                      <span><ContentText field="home.explore" fallback={"Explore"} /></span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -368,13 +367,13 @@ export default async function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
               <div className="eyebrow">
-                Live Campaigns
+                <ContentText field="home.live-campaigns" fallback={"Live Campaigns"} />
               </div>
               <h2 className="section-title">
-                Support Active <em className="text-[#EB5425]">Causes</em>
+                <ContentText field="home.support-active" fallback={"Support Active "} /><em className="text-[#EB5425]"><ContentText field="home.causes" fallback={"Causes"} /></em>
               </h2>
               <p className="text-sm sm:text-base text-[#667085] mt-2 max-w-xl">
-                Every rupee shown below is aggregated solely from verified bank/gateway transactions.
+                <ContentText field="home.every-rupee-shown-below-is-aggregated" fallback={"Every rupee shown below is aggregated solely from verified bank/gateway transactions."} />
               </p>
             </div>
 
@@ -382,7 +381,7 @@ export default async function HomePage() {
               href="/campaigns"
               className="mt-4 md:mt-0 text-xs font-bold font-mono uppercase tracking-wider text-[#EB5425] hover:text-[#d94214] flex items-center gap-1.5"
             >
-              <span>View All Appeals</span>
+              <span><ContentText field="home.view-all-appeals" fallback={"View All Appeals"} /></span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -401,7 +400,7 @@ export default async function HomePage() {
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute top-3 right-3 bg-emerald-600 text-white font-mono text-[10px] font-bold px-3 py-1 rounded-full shadow-md">
-                      Verified Campaign
+                      <ContentText field="home.verified-campaign" fallback={"Verified Campaign"} />
                     </div>
                   </div>
 
@@ -421,7 +420,7 @@ export default async function HomePage() {
                       <div className="flex justify-between items-center text-xs font-bold">
                         <span className="text-[#EB5425]">
                           {formatCurrency(camp.verifiedRaised)}
-                          <span className="font-normal text-[#667085]"> raised</span>
+                          <span className="font-normal text-[#667085]"><ContentText field="home.raised" fallback={" raised"} /></span>
                         </span>
                         <span className="text-[#0D1B2A]">{camp.progress}%</span>
                       </div>
@@ -432,7 +431,7 @@ export default async function HomePage() {
                         ></div>
                       </div>
                       <div className="font-mono text-[10px] text-[#667085] text-right">
-                        Target: {formatCurrency(camp.goalAmount)}
+                        <ContentText field="home.target" fallback={"Target: "} />{formatCurrency(camp.goalAmount)}
                       </div>
                     </div>
                   </div>
@@ -444,7 +443,7 @@ export default async function HomePage() {
                     className="w-full flex items-center justify-center gap-2 bg-[#EB5425] hover:bg-[#d94214] text-white font-black text-xs py-3.5 rounded-full shadow-md shadow-[#EB5425]/25 transition-all"
                   >
                     <Heart className="w-4 h-4 fill-white" />
-                    <span>Donate to this Campaign</span>
+                    <span><ContentText field="home.donate-to-this-campaign" fallback={"Donate to this Campaign"} /></span>
                   </Link>
                 </div>
               </div>
@@ -459,23 +458,28 @@ export default async function HomePage() {
       <section className="py-12 bg-[#F5EFE6] border-b border-[#0D1B2A]/10 overflow-hidden">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8 mb-6 text-center">
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#667085]">
-            Approved Institutional Network & Partner Entities
+            <ContentText field="home.approved-institutional-network-partner-entities" fallback={"Approved Institutional Network & Partner Entities"} />
           </span>
         </div>
 
-        <div className="relative w-full overflow-hidden">
-          <div className="animate-marquee flex items-center gap-8">
-            {partners.concat(partners).map((partner, i) => (
-              <div
-                key={`${partner.id}-${i}`}
-                className="flex items-center gap-2.5 px-5 py-2.5 bg-white rounded-full border border-[#0D1B2A]/10 shadow-xs shrink-0"
-              >
-                <span className="w-2 h-2 rounded-full bg-[#EB5425]"></span>
-                <span className="font-bold text-xs text-[#0D1B2A]">{partner.name}</span>
-                <span className="text-[10px] text-[#667085] font-mono">({partner.sector})</span>
-              </div>
-            ))}
-          </div>
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+          {partners.length ? (
+            <ul className="flex flex-wrap justify-center gap-3">
+              {partners.map((partner) => (
+                <li key={partner.id} className="rounded-2xl border border-[#0D1B2A]/10 bg-white px-5 py-3 text-center">
+                  <div className="text-sm font-bold text-[#0D1B2A]">{partner.name}</div>
+                  <div className="mt-1 text-xs text-[#667085]">{partner.sector}</div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="text-center">
+              <Link href="/csr" className="inline-flex items-center gap-2 rounded-full border border-[#0D1B2A]/10 bg-white px-5 py-3 text-sm font-bold text-[#0D1B2A] hover:text-[#EB5425]">
+                <ContentText field="home.explore-csr-partnerships" fallback="Explore CSR partnerships" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 
@@ -486,13 +490,13 @@ export default async function HomePage() {
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <div className="eyebrow justify-center">
-              Our Changemakers
+              <ContentText field="home.our-changemakers" fallback={"Our Changemakers"} />
             </div>
             <h2 className="section-title">
-              The Heart of <em className="text-[#EB5425]">Gropto Foundation</em>
+              <ContentText field="home.the-heart-of" fallback={"The Heart of "} /><em className="text-[#EB5425]"><ContentText field="home.gropto-foundation" fallback={"Gropto Foundation"} /></em>
             </h2>
             <p className="text-sm text-[#667085] mt-2">
-              Leadership, field managers and coordinators dedicated to accountable social action.
+              <ContentText field="home.leadership-field-managers-and-coordinators-dedicated" fallback={"Leadership, field managers and coordinators dedicated to accountable social action."} />
             </p>
           </div>
 
@@ -503,12 +507,12 @@ export default async function HomePage() {
                 className="bkf-card p-6 text-center flex flex-col items-center justify-between"
               >
                 <div>
-                  <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#EB5425]/30 mb-4 shadow-md mx-auto">
-                    <img
-                      src={member.photoUrl}
-                      alt={member.name}
-                      className="w-full h-full object-cover"
-                    />
+                  <div className="mx-auto mb-4 grid h-24 w-24 place-items-center overflow-hidden rounded-full border-2 border-[#EB5425]/30 bg-brand-50 text-brand-600 shadow-md">
+                    {member.photoUrl ? (
+                      <img src={member.photoUrl} alt={member.name} className="h-full w-full object-cover" />
+                    ) : (
+                      <Users className="h-9 w-9" aria-hidden="true" />
+                    )}
                   </div>
                   <h3 className="font-display font-bold text-base text-[#0D1B2A]">{member.name}</h3>
                   <div className="text-[11px] font-bold text-[#EB5425] font-mono uppercase mt-1">
@@ -521,10 +525,10 @@ export default async function HomePage() {
 
                 <div className="pt-4 mt-4 border-t border-[#0D1B2A]/5 w-full">
                   <Link
-                    href="/team"
+                    href={`/team#member-${member.id}`}
                     className="text-[11px] font-bold text-[#0D1B2A] hover:text-[#EB5425] transition-colors"
                   >
-                    View Profile →
+                    <ContentText field="home.view-profile" fallback={"View Profile →"} />
                   </Link>
                 </div>
               </article>
@@ -543,14 +547,13 @@ export default async function HomePage() {
             <article className="rounded-[32px] p-8 sm:p-12 text-white bg-gradient-to-br from-[#FF7A1A] to-[#c94312] shadow-xl flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="font-mono text-xs font-bold uppercase tracking-wider text-orange-100">
-                  Join the Movement
+                  <ContentText field="home.join-the-movement" fallback={"Join the Movement"} />
                 </div>
                 <h3 className="font-display text-2xl sm:text-3xl font-extrabold leading-tight">
-                  Volunteer or intern with Gropto Foundation
+                  <ContentText field="home.volunteer-or-intern-with-gropto-foundation" fallback={"Volunteer or intern with Gropto Foundation"} />
                 </h3>
                 <p className="text-xs sm:text-sm text-orange-50/90 leading-relaxed max-w-md">
-                  Work with children, support nutrition logistics, lead awareness drives,
-                  build leadership and earn cryptographically verified certificates.
+                  <ContentText field="home.work-with-children-support-nutrition-logistics" fallback={"Work with children, support nutrition logistics, lead awareness drives, build leadership and earn cryptographically verified certificates."} />
                 </p>
               </div>
 
@@ -559,7 +562,7 @@ export default async function HomePage() {
                   href="/volunteer"
                   className="inline-flex items-center gap-2 bg-white text-[#0D1B2A] font-extrabold text-xs px-6 py-3.5 rounded-full shadow-md hover:bg-orange-50 transition-all"
                 >
-                  <span>Start Volunteering</span>
+                  <span><ContentText field="home.start-volunteering" fallback={"Start Volunteering"} /></span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -569,14 +572,13 @@ export default async function HomePage() {
             <article className="rounded-[32px] p-8 sm:p-12 text-white bg-gradient-to-br from-[#0D1B2A] to-[#1A4A7A] shadow-xl flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#FF7A1A]">
-                  Celebrate with Purpose
+                  <ContentText field="home.celebrate-with-purpose" fallback={"Celebrate with Purpose"} />
                 </div>
                 <h3 className="font-display text-2xl sm:text-3xl font-extrabold leading-tight">
-                  Sponsor meals, kits, groceries, or a special day
+                  <ContentText field="home.sponsor-meals-kits-groceries-or-a" fallback={"Sponsor meals, kits, groceries, or a special day"} />
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
-                  Make birthdays, anniversaries and milestones memorable by sharing hot nutritious
-                  feasts and school kits with hundreds of underprivileged children.
+                  <ContentText field="home.make-birthdays-anniversaries-and-milestones-memorable" fallback={"Make birthdays, anniversaries and milestones memorable by sharing hot nutritious feasts and school kits with hundreds of underprivileged children."} />
                 </p>
               </div>
 
@@ -585,7 +587,7 @@ export default async function HomePage() {
                   href="/celebrate"
                   className="inline-flex items-center gap-2 bg-[#EB5425] text-white font-extrabold text-xs px-6 py-3.5 rounded-full shadow-md hover:bg-[#d94214] transition-all"
                 >
-                  <span>Sponsor a Celebration</span>
+                  <span><ContentText field="home.sponsor-a-celebration" fallback={"Sponsor a Celebration"} /></span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -601,10 +603,10 @@ export default async function HomePage() {
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <div className="eyebrow justify-center">
-              Supporter Reviews
+              <ContentText field="home.supporter-reviews" fallback={"Supporter Reviews"} />
             </div>
             <h2 className="section-title">
-              What People <em className="text-[#EB5425]">Say</em>
+              <ContentText field="home.what-people" fallback={"What People "} /><em className="text-[#EB5425]"><ContentText field="home.say" fallback={"Say"} /></em>
             </h2>
           </div>
 
@@ -628,7 +630,7 @@ export default async function HomePage() {
                 <div className="mt-6 pt-4 border-t border-[#0D1B2A]/5">
                   <div className="font-bold text-sm text-[#0D1B2A]">{test.reviewerName}</div>
                   <div className="text-xs text-[#EB5425] font-semibold">{test.roleOrTitle}</div>
-                  <div className="font-mono text-[9px] text-[#667085] mt-0.5">Source: {test.source}</div>
+                  <div className="font-mono text-[9px] text-[#667085] mt-0.5"><ContentText field="home.source" fallback={"Source: "} />{test.source}</div>
                 </div>
               </div>
             ))}
@@ -652,10 +654,10 @@ export default async function HomePage() {
           <div className="flex flex-col sm:flex-row items-center justify-between mb-8 gap-4">
             <div>
               <div className="eyebrow">
-                From Instagram & Field Gallery
+                <ContentText field="home.from-instagram-field-gallery" fallback={"From Instagram & Field Gallery"} />
               </div>
               <h2 className="section-title">
-                Follow Our Work in <em className="text-[#EB5425]">Action</em>
+                <ContentText field="home.follow-our-work-in" fallback={"Follow Our Work in "} /><em className="text-[#EB5425]"><ContentText field="home.action" fallback={"Action"} /></em>
               </h2>
             </div>
             <a
@@ -664,7 +666,7 @@ export default async function HomePage() {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#EB5425] hover:underline"
             >
-              <span>Follow @gropto.officials on Instagram</span>
+              <span><ContentText field="home.follow-gropto-officials-on-instagram" fallback={"Follow @gropto.officials on Instagram"} /></span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>

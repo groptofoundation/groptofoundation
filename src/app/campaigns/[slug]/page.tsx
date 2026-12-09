@@ -1,3 +1,5 @@
+import { verifiedDonationFilter } from "@/lib/verified-donations";
+import { ContentText } from "@/components/WebsiteContent";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
@@ -22,10 +24,10 @@ export default async function CampaignDetailPage({
   params: { slug: string };
 }) {
   const campaign = await prisma.campaign.findUnique({
-    where: { slug: params.slug },
+    where: { slug: params.slug, status: { in: ["ACTIVE", "PAUSED", "COMPLETED"] } },
     include: {
       donations: {
-        where: { status: "SUCCESSFUL" },
+        where: verifiedDonationFilter,
         orderBy: { createdAt: "desc" },
         take: 10,
       },
@@ -52,7 +54,7 @@ export default async function CampaignDetailPage({
               className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-brand-600"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back to all campaigns</span>
+              <span><ContentText field="campaign-detail.back-to-all-campaigns" fallback={"Back to all campaigns"} /></span>
             </Link>
           </div>
 
@@ -81,7 +83,7 @@ export default async function CampaignDetailPage({
                     <div className="flex justify-between items-center text-sm font-bold">
                       <span className="text-brand-600">
                         {formatCurrency(verifiedRaised)}
-                        <span className="font-normal text-gray-500"> raised</span>
+                        <span className="font-normal text-gray-500"><ContentText field="campaign-detail.raised" fallback={" raised"} /></span>
                       </span>
                       <span className="text-gray-900">{progress}%</span>
                     </div>
@@ -92,21 +94,21 @@ export default async function CampaignDetailPage({
                       ></div>
                     </div>
                     <div className="text-xs text-gray-500 text-right">
-                      Target: {formatCurrency(campaign.goalAmount)}
+                      <ContentText field="campaign-detail.target" fallback={"Target: "} />{formatCurrency(campaign.goalAmount)}
                     </div>
                     <Link
                       href={`/donate?campaign=${campaign.slug}`}
                       className="w-full inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm py-3 rounded-xl shadow-md"
                     >
                       <Heart className="w-4 h-4 fill-white" />
-                      <span>Donate to this Cause</span>
+                      <span><ContentText field="campaign-detail.donate-to-this-cause" fallback={"Donate to this Cause"} /></span>
                     </Link>
                   </div>
 
                   {/* Campaign Story */}
                   <div className="space-y-4">
                     <h2 className="text-xl font-extrabold text-gray-900">
-                      About the Campaign
+                      <ContentText field="campaign-detail.about-the-campaign" fallback={"About the Campaign"} />
                     </h2>
                     <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
                       {campaign.story || campaign.description}
@@ -118,7 +120,7 @@ export default async function CampaignDetailPage({
                     <div className="p-6 rounded-2xl bg-brand-50/60 border border-brand-200/80 space-y-3">
                       <div className="flex items-center gap-2 text-brand-700 font-extrabold text-sm">
                         <Layers className="w-4 h-4" />
-                        <span>Verifiable Use-of-Funds Statement</span>
+                        <span><ContentText field="campaign-detail.verifiable-use-of-funds-statement" fallback={"Verifiable Use-of-Funds Statement"} /></span>
                       </div>
                       <p className="text-xs sm:text-sm text-gray-800 leading-relaxed font-medium">
                         {campaign.useOfFunds}
@@ -130,12 +132,12 @@ export default async function CampaignDetailPage({
                   <div className="pt-6 border-t border-gray-100 space-y-4">
                     <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
                       <Users className="w-4 h-4 text-brand-500" />
-                      <span>Recent Verified Backers ({campaign.donations.length})</span>
+                      <span><ContentText field="campaign-detail.recent-verified-backers" fallback={"Recent Verified Backers ("} />{campaign.donations.length})</span>
                     </h3>
 
                     {campaign.donations.length === 0 ? (
                       <p className="text-xs text-gray-500 italic">
-                        Be the first supporter for this verified campaign.
+                        <ContentText field="campaign-detail.be-the-first-supporter-for-this" fallback={"Be the first supporter for this verified campaign."} />
                       </p>
                     ) : (
                       <div className="space-y-2">
@@ -164,13 +166,13 @@ export default async function CampaignDetailPage({
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-xl shadow-brand-500/5 space-y-6">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-gray-500">
-                    Campaign Progress
+                    <ContentText field="campaign-detail.campaign-progress" fallback={"Campaign Progress"} />
                   </span>
                   <div className="mt-2 text-3xl font-black text-brand-600">
                     {formatCurrency(verifiedRaised)}
                   </div>
                   <div className="text-xs text-gray-500 mt-0.5">
-                    pledged of {formatCurrency(campaign.goalAmount)} goal ({progress}%)
+                    <ContentText field="campaign-detail.pledged-of" fallback={"pledged of "} />{formatCurrency(campaign.goalAmount)}<ContentText field="campaign-detail.goal" fallback={" goal ("} />{progress}%)
                   </div>
                 </div>
 
@@ -187,18 +189,18 @@ export default async function CampaignDetailPage({
                     className="w-full inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 active:bg-brand-700 text-white font-extrabold text-base py-4 rounded-2xl shadow-lg shadow-brand-500/25 transition-all"
                   >
                     <Heart className="w-5 h-5 fill-white" />
-                    <span>Support This Campaign</span>
+                    <span><ContentText field="campaign-detail.support-this-campaign" fallback={"Support This Campaign"} /></span>
                   </Link>
                 </div>
 
                 <div className="pt-4 border-t border-gray-100 space-y-2.5 text-xs text-gray-500">
                   <div className="flex items-center gap-2 text-emerald-600 font-semibold">
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>100% Verified Server-Confirmed Total</span>
+                    <span><ContentText field="campaign-detail.100-verified-server-confirmed-total" fallback={"100% Verified Server-Confirmed Total"} /></span>
                   </div>
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-gray-400" />
-                    <span>Encrypted Payment Processing</span>
+                    <span><ContentText field="campaign-detail.encrypted-payment-processing" fallback={"Encrypted Payment Processing"} /></span>
                   </div>
                 </div>
               </div>

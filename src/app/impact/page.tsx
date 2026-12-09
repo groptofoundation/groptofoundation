@@ -1,3 +1,4 @@
+import { ContentText } from "@/components/WebsiteContent";
 import { prisma } from "@/lib/prisma";
 import PublicLayout from "@/components/PublicLayout";
 import { formatDate } from "@/lib/utils";
@@ -25,14 +26,13 @@ export default async function ImpactPage() {
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto">
             <span className="text-xs uppercase font-extrabold tracking-widest text-brand-600">
-              Evidence & Audits
+              <ContentText field="impact.evidence-audits" fallback={"Evidence & Audits"} />
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 mt-2">
-              Audited Impact Metrics
+              <ContentText field="impact.audited-impact-metrics" fallback={"Audited Impact Metrics"} />
             </h1>
             <p className="mt-3 text-base text-gray-600">
-              In accordance with PRD Section 14, every figure below is backed by field registers,
-              sampling logs, and verifier sign-offs for the current reporting period.
+              <ContentText field="impact.in-accordance-with-prd-section-14" fallback={"In accordance with PRD Section 14, every figure below is backed by field registers, sampling logs, and verifier sign-offs for the current reporting period."} />
             </p>
           </div>
 
@@ -51,7 +51,7 @@ export default async function ImpactPage() {
                   <div className="flex items-start justify-between">
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-brand-600">
-                        Reporting Period: {ind.reportingPeriod}
+                        <ContentText field="impact.reporting-period" fallback={"Reporting Period: "} />{ind.reportingPeriod}
                       </span>
                       <h3 className="text-2xl font-extrabold text-gray-900 mt-1">
                         {ind.metric}
@@ -59,7 +59,7 @@ export default async function ImpactPage() {
                     </div>
                     <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">
                       <ShieldCheck className="w-3.5 h-3.5" />
-                      Verified
+                      <ContentText field="impact.verified" fallback={"Verified"} />
                     </span>
                   </div>
 
@@ -68,7 +68,7 @@ export default async function ImpactPage() {
                       {ind.actual.toLocaleString("en-IN")}{ind.unit}
                     </span>
                     <span className="text-xs text-gray-500 font-semibold">
-                      / Target: {ind.target.toLocaleString("en-IN")}{ind.unit} ({progressPct}%)
+                      <ContentText field="impact.target" fallback={"/ Target: "} />{ind.target.toLocaleString("en-IN")}{ind.unit} ({progressPct}%)
                     </span>
                   </div>
 
@@ -82,17 +82,17 @@ export default async function ImpactPage() {
                   <div className="pt-4 border-t border-gray-100 space-y-1.5 text-xs text-gray-500">
                     <div className="flex items-center gap-2">
                       <FileCheck2 className="w-4 h-4 text-gray-400" />
-                      <span className="font-semibold text-gray-700">Audit Source:</span>
+                      <span className="font-semibold text-gray-700"><ContentText field="impact.audit-source" fallback={"Audit Source:"} /></span>
                       <span className="truncate">{ind.evidenceSource}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                      <span className="font-semibold text-gray-700">Signed off by:</span>
+                      <span className="font-semibold text-gray-700"><ContentText field="impact.signed-off-by" fallback={"Signed off by:"} /></span>
                       <span>{ind.verifier}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4 text-gray-400" />
-                      <span className="font-semibold text-gray-700">Last Verified:</span>
+                      <span className="font-semibold text-gray-700"><ContentText field="impact.last-verified" fallback={"Last Verified:"} /></span>
                       <span>{formatDate(ind.lastVerifiedDate)}</span>
                     </div>
                   </div>

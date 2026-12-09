@@ -1,3 +1,4 @@
+import { ContentText } from "@/components/WebsiteContent";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import PublicLayout from "@/components/PublicLayout";
@@ -17,17 +18,25 @@ export default async function LocationsIndexPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs uppercase font-extrabold tracking-widest text-brand-600">
-              National Footprint
+              <ContentText field="locations.national-footprint" fallback={"National Footprint"} />
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 mt-2">
-              City Chapters Across India
+              <ContentText field="locations.city-chapters-across-india" fallback={"City Chapters Across India"} />
             </h1>
             <p className="mt-3 text-base text-gray-600">
-              Gropto Foundation mobilizes localized community kitchens, learning centers, and emergency
-              response units in 5 key metropolitan hubs. Explore your city's chapter below.
+              <ContentText field="locations.find-local-gropto-foundation-chapters-and" fallback={"Find local Gropto Foundation chapters and ways to get involved."} />
             </p>
           </div>
 
+          {locations.length === 0 && (
+            <p className="text-center text-gray-600">
+              <ContentText field="locations.no-city-chapters-are-listed-right" fallback={"No city chapters are listed right now."} />{" "}
+              <Link href="/contact" className="font-semibold text-brand-600 hover:underline">
+                <ContentText field="locations.contact-us" fallback={"Contact us"} />
+              </Link>{" "}
+              <ContentText field="locations.to-ask-about-your-area" fallback={"to ask about your area."} />
+            </p>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {locations.map((loc) => (
               <div
@@ -52,7 +61,7 @@ export default async function LocationsIndexPage() {
                   <div className="mt-6 pt-4 border-t border-gray-100 space-y-2 text-xs text-gray-600">
                     <div className="flex items-center gap-2">
                       <User className="w-3.5 h-3.5 text-brand-500" />
-                      <span>Chapter Lead: {loc.leadPerson || "Zonal Director"}</span>
+                      <span><ContentText field="locations.chapter-lead" fallback={"Chapter Lead: "} />{loc.leadPerson || "Zonal Director"}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Phone className="w-3.5 h-3.5 text-brand-500" />
@@ -70,7 +79,7 @@ export default async function LocationsIndexPage() {
                     href={`/locations/${loc.slug}`}
                     className="w-full inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-brand-500 text-white font-bold text-xs py-3 rounded-xl transition-colors"
                   >
-                    <span>View Chapter Activities</span>
+                    <span><ContentText field="locations.view-chapter-activities" fallback={"View Chapter Activities"} /></span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>

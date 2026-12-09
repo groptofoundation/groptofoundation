@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
 import { getSiteConfig } from "@/lib/site-config";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { announcementKey, contentTag } from "@/lib/website-content";
 
 const CMS_ROLES = ["SUPER_ADMIN", "CONTENT_MANAGER", "OPERATIONS_ADMIN"];
 const CMS_OR_FINANCE_ROLES = ["SUPER_ADMIN", "CONTENT_MANAGER", "OPERATIONS_ADMIN", "FINANCE_MANAGER"];
@@ -20,16 +22,14 @@ export async function GET() {
       prisma.location.findMany({ orderBy: { sortOrder: "asc" } }),
       prisma.testimonial.findMany({ orderBy: { sortOrder: "asc" } }),
       getSiteConfig(),
-      prisma.setting.findUnique({ where: { key: "MARQUEE_ANNOUNCEMENT" } }),
+      prisma.setting.findUnique({ where: { key: announcementKey } }),
     ]);
 
     return NextResponse.json({
       programmes,
       locations,
       testimonials,
-      announcement:
-        announcementSetting?.value ||
-        "100% Tax Exemption under Section 80G • Real-Time Field Audit Verified • Over 25,000+ Lives Impacted",
+      announcement: announcementSetting?.value ?? "",
       socialLinks: siteConfig.socialLinks,
       workMedia: siteConfig.workMedia,
       donationInfo: siteConfig.donationInfo,
@@ -223,10 +223,12 @@ export async function POST(req: Request) {
 
     if (type === "ANNOUNCEMENT") {
       await prisma.setting.upsert({
-        where: { key: "MARQUEE_ANNOUNCEMENT" },
+        where: { key: announcementKey },
         update: { value: data.text },
-        create: { key: "MARQUEE_ANNOUNCEMENT", value: data.text, description: "Homepage Top Marquee" },
+        create: { key: announcementKey, value: data.text, description: "Website Top Marquee" },
       });
+      revalidateTag(contentTag);
+      revalidatePath("/", "layout");
 
       await logAudit({
         userId: user.userId,
